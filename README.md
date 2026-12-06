@@ -1,6 +1,28 @@
 <p align="center"><img src="assets/willkacoin-logo-256.png" alt="Logo de WillkaCoin" width="200"></p>
 
-# WillkaCoin (WKA)
+<h1 align="center">WillkaCoin (WKA)</h1>
+
+<p align="center"><b>El oro digital de los Andes.</b> Blockchain propia · Prueba de trabajo SHA-256 · 21.000.000 WKA · Cero dependencias</p>
+
+<p align="center">
+  <a href="https://willkacoin.com"><img alt="Web" src="https://img.shields.io/badge/web-willkacoin.com-E9B23B?style=for-the-badge"></a>
+  <a href="https://willkacoin.com/wallet"><img alt="Wallet" src="https://img.shields.io/badge/wallet-abrir-1E1609?style=for-the-badge"></a>
+  <a href="https://node.willkacoin.com"><img alt="Explorador" src="https://img.shields.io/badge/red-en%20vivo-2ea44f?style=for-the-badge"></a>
+  <a href="https://x.com/WayraWillkaCoin"><img alt="X" src="https://img.shields.io/badge/X-@WayraWillkaCoin-000000?style=for-the-badge"></a>
+</p>
+<p align="center">
+  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-blue">
+  <img alt="Node 20+" src="https://img.shields.io/badge/node-%E2%89%A520-339933">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-52%20pasan-brightgreen">
+  <img alt="Dependencias" src="https://img.shields.io/badge/dependencias-0-success">
+</p>
+
+> ⛏️ **Empieza a minar en 3 pasos**
+> 1. Instala [Node.js](https://nodejs.org) 20 o superior y descarga este repositorio (botón **Code → Download ZIP**).
+> 2. Crea tu wallet: `node willka.js wallet crear mi-wallet`
+> 3. Mina en la red pública: `node willka.js nodo --peers https://node.willkacoin.com --minar mi-wallet`
+>
+> La dificultad sube con cada minero que se une: quien llega primero, mina más fácil.
 
 **Willka** significa "sagrado" en quechua. WillkaCoin es una criptomoneda con **su propia blockchain**, escrita desde cero en Node.js, sin dependencias externas.
 
