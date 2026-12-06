@@ -1,6 +1,6 @@
 // Service worker de WillkaWallet: guarda la app (no los datos de la red) para que abra rápido
 // y funcione aunque la conexión sea mala. Las consultas al nodo siempre van a la red.
-const CACHE = 'willkawallet-v12';
+const CACHE = 'willkawallet-v13';
 const SHELL = [
   '/wallet',
   '/wallet/wallet.css',
