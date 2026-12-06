@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documento técnico — WillkaCoin (WKA)</title>
+<meta name="description" content="Documento técnico de WillkaCoin: diseño del protocolo, consenso, dificultad LWMA, finalidad, emisión, wallets y limitaciones conocidas.">
+<meta name="theme-color" content="#0f0c07">
+<link rel="icon" href="/favicon.ico?v=7" sizes="any">
+<link rel="icon" href="/img/willkacoin-isotipo.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="/img/willkacoin-icon-32.png?v=7" type="image/png" sizes="32x32">
+<link rel="icon" href="/img/willkacoin-icon-192.png?v=7" type="image/png" sizes="192x192">
+<meta property="og:title" content="Documento técnico — WillkaCoin (WKA)">
+<meta property="og:image" content="https://willkacoin.com/img/og-willkacoin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0f0c07; --card: #1b160d; --line: #33291a; --text: #f3ead6; --muted: #b3a689; --gold: #f2c14e; --gold2: #d9a032; --mono: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 Inter, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold); }
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 18px Cinzel, Georgia, serif; }
+  .brand img { width: 30px; height: 30px; }
+  .layout { max-width: 1100px; margin: 0 auto; padding: 48px 20px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+  aside { position: sticky; top: 84px; align-self: start; font-size: 14px; }
+  aside p { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; margin: 0 0 10px; }
+  aside a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0; }
+  aside a:hover { color: var(--text); }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } aside { display: none; } }
+  article { max-width: 720px; }
+  h1 { font: 700 clamp(32px, 5vw, 48px)/1.15 Cinzel, Georgia, serif; color: var(--gold); margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  h2 { font: 700 26px/1.25 Cinzel, Georgia, serif; color: var(--gold); margin: 52px 0 12px; padding-top: 8px; scroll-margin-top: 80px; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { color: #e3d8bf; }
+  code { font-family: var(--mono); font-size: .88em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: #f6e7bf; }
+  pre { font-family: var(--mono); font-size: 14px; background: #0a0805; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: #f6e7bf; line-height: 1.55; }
+  .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 460px; }
+  th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; background: #15110a; }
+  tr:last-child td { border-bottom: 0; }
+  .box { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+  .box.warn { border-left-color: #e3965a; }
+  .box p { margin: 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 28px 20px 48px; text-align: center; }
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="brand" href="/"><img src="/img/willkacoin-icon-192.png?v=7" alt="">WillkaCoin</a><a href="/">← Volver al inicio</a></div></nav>
+
+<div class="layout">
+  <aside>
+    <p>Contenido</p>
+    <a href="#resumen">1. Resumen</a>
+    <a href="#motivacion">2. Motivación</a>
+    <a href="#transacciones">3. Cuentas y transacciones</a>
+    <a href="#bloques">4. Bloques y prueba de trabajo</a>
+    <a href="#dificultad">5. Dificultad LWMA</a>
+    <a href="#consenso">6. Consenso y finalidad</a>
+    <a href="#emision">7. Emisión</a>
+    <a href="#red">8. Red y nodos</a>
+    <a href="#wallets">9. Wallets</a>
+    <a href="#limitaciones">10. Riesgos</a>
+    <a href="#parametros">11. Parámetros</a>
+  </aside>
+
+  <article>
+    <h1>WillkaCoin</h1>
+    <p class="sub">Documento técnico · versión 1.0 · noviembre de 2026</p>
+
+    <h2 id="resumen">1. Resumen</h2>
+    <p>WillkaCoin (WKA) es una criptomoneda de prueba de trabajo con blockchain propia. Conserva las propiedades monetarias de Bitcoin: un suministro fijo de 21 millones, emisión decreciente, minado SHA-256 y firmas secp256k1. Sobre esa base produce un bloque por minuto (diez veces más rápido que Bitcoin), ajusta la dificultad en cada bloque y aplica una regla de finalidad que hace irreversible un pago después de 100 bloques (alrededor de 1 h 40 min).</p>
+    <p>El software de referencia está escrito en JavaScript (Node.js), sin dependencias externas, y se distribuye como código abierto con un conjunto de pruebas automáticas que cubre cada regla de consenso.</p>
+
+    <h2 id="motivacion">2. Motivación</h2>
+    <p>Bitcoin demostró que el dinero escaso y sin intermediarios es posible. Para pagos cotidianos, sin embargo, tiene tres fricciones:</p>
+    <ul>
+      <li><strong>Lentitud:</strong> un bloque cada ~10 minutos, y se recomiendan ~6 confirmaciones (una hora) para considerar seguro un pago.</li>
+      <li><strong>Dificultad rígida:</strong> se ajusta cada 2.016 bloques (~2 semanas). Si la potencia de minado cambia bruscamente, la red puede pasar días con bloques demasiado lentos o demasiado rápidos.</li>
+      <li><strong>Finalidad probabilística:</strong> en teoría, un atacante con suficiente potencia podría reescribir cualquier cantidad de historia.</li>
+    </ul>
+    <p>WillkaCoin aborda las tres sin renunciar a la prueba de trabajo ni a la escasez fija.</p>
+
+    <h2 id="transacciones">3. Cuentas y transacciones</h2>
+    <p>WillkaCoin usa un modelo de <strong>cuentas con nonce</strong>, como Ethereum: cada dirección tiene un saldo y un contador de transacciones. Cada transferencia lleva el siguiente nonce esperado, lo que impide repetir una transacción ya confirmada (replay) y gastar dos veces el mismo saldo.</p>
+    <h3>Direcciones</h3>
+    <p>Una dirección es <code>WKA</code> + los primeros 40 caracteres hexadecimales del SHA-256 de la clave pública + 8 caracteres de checksum (SHA-256 del cuerpo). Un error al copiar una dirección se detecta antes de enviar.</p>
+    <pre>WKA  4967a71eadb8effed4452d8257764a74f03b89dc  aa841796
+│    │                                         └─ checksum (8)
+│    └─ hash de la clave pública (40)
+└─ prefijo</pre>
+    <h3>Firma</h3>
+    <p>Cada transferencia se firma con ECDSA sobre secp256k1. El mensaje firmado incluye el <strong>identificador de la red</strong> (<code>CHAIN_ID</code>), el tipo, el origen, el destino, el monto, la comisión, el nonce, la fecha, la nota y la clave pública. Por incluir el <code>CHAIN_ID</code>, una transacción firmada en la red de pruebas no es válida en la red principal, y viceversa.</p>
+    <h3>Notas</h3>
+    <p>Cada pago puede llevar una nota de hasta 80 caracteres (por ejemplo, "Factura 123"). La nota forma parte de lo firmado: no se puede alterar sin invalidar la transacción.</p>
+    <h3>Coinbase</h3>
+    <p>La primera transacción de cada bloque paga al minero la recompensa del bloque más las comisiones. Su nonce es la altura del bloque, lo que la hace única. Un bloque cuya coinbase pague de más es inválido.</p>
+
+    <h2 id="bloques">4. Bloques y prueba de trabajo</h2>
+    <p>Un bloque contiene su índice, la fecha, el hash del bloque anterior, el objetivo de dificultad (<code>target</code>), un nonce y sus transacciones. Las transacciones se resumen en una <strong>raíz de Merkle</strong>. El encabezado que se mina es:</p>
+    <pre>WKA|índice|fecha|hash_anterior|raíz_merkle|target|nonce</pre>
+    <p>Un bloque es válido si <code>SHA-256(encabezado)</code>, leído como número de 256 bits, es menor o igual al <code>target</code>. Como el nonce va al final, el minero precalcula el resto del encabezado y prueba nonces muy rápido. El minero de referencia reparte la búsqueda entre todos los núcleos del procesador.</p>
+    <p>La raíz de Merkle permite <strong>pruebas de inclusión</strong>: con el encabezado del bloque y unos pocos hashes, una wallet ligera verifica que un pago está en la cadena sin descargar el bloque completo.</p>
+
+    <h2 id="dificultad">5. Dificultad LWMA</h2>
+    <p>El objetivo es un bloque por minuto (durante la era de lanzamiento fue un bloque cada 10 segundos). En lugar del ajuste por periodos de Bitcoin, WillkaCoin recalcula el <code>target</code> en <strong>cada bloque</strong> con LWMA (<em>Linearly Weighted Moving Average</em>, de zawy12), un algoritmo ampliamente probado en monedas de prueba de trabajo con bloques rápidos.</p>
+    <p>Para los últimos N = 60 bloques, con tiempos de bloque <code>tᵢ</code> (recortados a ±6T para neutralizar relojes manipulados):</p>
+    <pre>T = 60 s           k = N(N+1)/2
+L = Σ i · tᵢ       (los bloques recientes pesan más)
+target_siguiente = promedio(targets) × L / (k · T)</pre>
+    <p>Si los bloques salen 4 veces más rápido que el objetivo, la dificultad se multiplica por ~4. Si salen el doble de lentos, se reduce a la mitad. El ajuste máximo por paso está acotado (~10x) para evitar saltos violentos. El bloque génesis no participa en la medición.</p>
+    <h3>Activación de la Era Andina</h3>
+    <p>En el bloque 11.044 la red pasó de 10 a 60 segundos por bloque. Ese bloque arranca con una dificultad fija de 512 y, a partir de ahí, LWMA solo mide bloques de la nueva era. La dificultad sube sola a medida que se suman mineros: quien llega primero mina con menos competencia. Los bloques anteriores siguen validándose con sus reglas originales.</p>
+
+    <h2 id="consenso">6. Consenso y finalidad</h2>
+    <h3>Cadena con más trabajo</h3>
+    <p>Como en Bitcoin, cuando dos cadenas válidas compiten, cada nodo adopta la que acumula más trabajo, es decir, la suma de 2²⁵⁶ / (target + 1) de sus bloques, y no simplemente la más larga.</p>
+    <h3>Reglas de tiempo</h3>
+    <p>La fecha de un bloque debe ser posterior a la <strong>mediana</strong> de los 11 bloques anteriores y no más de 2 minutos en el futuro. Así un minero no puede manipular la dificultad falseando su reloj.</p>
+    <h3>Finalidad a 100 bloques</h3>
+    <p>Ningún nodo acepta una reorganización que elimine más de 100 bloques de su cadena. Un pago con 100 confirmaciones (~1 h 40 min) es definitivo: aunque un atacante prepare en secreto una cadena alternativa con más trabajo, los nodos honestos la rechazan.</p>
+    <div class="box"><p><strong>Compromiso:</strong> un nodo que quede aislado de la red y siga minando más de 100 bloques por su cuenta no podrá reincorporarse automáticamente: su operador deberá resincronizarlo desde cero. Es el precio de la finalidad, y es el mismo enfoque que usan otras redes con finalidad.</p></div>
+    <h3>Validación completa</h3>
+    <p>Cada nodo verifica por sí mismo cada firma, saldo, nonce, comisión, recompensa, enlace entre bloques, prueba de trabajo y regla de tiempo. Al arrancar, el nodo revalida su cadena desde el génesis: un archivo de datos manipulado se rechaza.</p>
+
+    <h2 id="emision">7. Emisión</h2>
+    <p>No hay preminado ni preventa: el bloque génesis no contiene monedas y todas se crean como recompensa de minado, en dos etapas: la era de lanzamiento y la Era Andina.</p>
+    <h3>Era de lanzamiento</h3>
+    <p>Los bloques 1 a 11.000 (unas 30 horas) pagan 100 WKA cada uno: 1.100.000 WKA en total, para quien los mine. Es el equivalente a los primeros días de Bitcoin, cuando pocos minaban y cada bloque pagaba 50 BTC. La regla es pública y está en el código desde el primer bloque.</p>
+    <h3>Era Andina (emisión de largo plazo)</h3>
+    <p>Los bloques 11.001 a 11.043 pagaron 1 WKA cada uno con las reglas originales (43 WKA). Desde el bloque 11.044 rige la Era Andina: un bloque por minuto que paga 5 WKA, y la recompensa se reduce a la mitad cada 1.990.000 bloques (≈ 3,8 años), un ritmo muy parecido al de Bitcoin. La serie suma unos 19,9 millones de WKA; el consenso aplica siempre el tope, así que el total es exactamente 21.000.000 y nunca lo supera.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Era</th><th>Recompensa por bloque</th><th>Termina aprox.</th><th>Minado acumulado</th></tr></thead>
+      <tbody>
+        <tr><td>Lanzamiento</td><td>100 WKA</td><td>~30 horas</td><td>1.100.000 (5,2 %)</td></tr>
+        <tr><td>Andina 1</td><td>5 WKA</td><td>Año 3,8</td><td>≈ 11.050.043 (52,6 %)</td></tr>
+        <tr><td>Andina 2</td><td>2,5 WKA</td><td>Año 7,6</td><td>≈ 16.025.043 (76,3 %)</td></tr>
+        <tr><td>Andina 3</td><td>1,25 WKA</td><td>Año 11,4</td><td>≈ 18.512.543 (88,2 %)</td></tr>
+        <tr><td>Andina 4</td><td>0,625 WKA</td><td>Año 15,1</td><td>≈ 19.756.293 (94,1 %)</td></tr>
+        <tr><td>Andina 5</td><td>0,3125 WKA</td><td>Año 18,9</td><td>≈ 20.378.168 (97,0 %)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Las cantidades se representan como enteros en la unidad mínima (1 WKA = 100.000.000 unidades), sin errores de coma flotante. El total converge a 21.000.000 WKA y nunca lo supera.</p>
+
+    <h3>Tocapus Génesis</h3>
+    <p>WillkaCoin incluye en su consenso una colección de coleccionables de edición limitada: exactamente 1.111 piezas, que nunca podrán ampliarse.</p>
+    <ul>
+      <li><strong>#0 Inti:</strong> se asigna a quien mine el bloque 1.</li>
+      <li><strong>#1–#110 Oro:</strong> se asignan a quien mine cada bloque múltiplo de 100 de la era de lanzamiento (bloques 100, 200, …, 11.000).</li>
+      <li><strong>#111–#1.110 Guardianes:</strong> desde el bloque 11.001, cualquier dirección puede reclamar uno con una transacción <code>claim</code> que quema WKA. Uno por dirección y como máximo 3 por bloque, hasta agotar los 1.000.</li>
+    </ul>
+    <p><strong>Precio por tramos.</strong> La quema exigida es 1 WKA para los Guardianes 1–250, 2 WKA para 251–500, 3 WKA para 501–750 y 4 WKA para 751–1.000. Todo lo quemado sale de circulación para siempre.</p>
+    <p><strong>Revelación diferida.</strong> Al reclamar, la pieza se asigna pero su arte queda oculto. Diez bloques después se fija su semilla como <code>SHA-256(hash del bloque h+10 ‖ id de la transacción)</code>. Como ese bloque aún no existe al reclamar, ni quien reclama ni el minero del bloque del reclamo pueden elegir una pieza rara.</p>
+    <p>Las piezas se transfieren con transacciones <code>nft</code> firmadas, que solo el dueño puede emitir. El arte de cada pieza (un tocapu simétrico de 8×8 con motivo central) y su rareza se derivan de forma determinista de una semilla: el hash del bloque para las piezas de minería y la semilla revelada para los Guardianes.</p>
+
+    <h2 id="red">8. Red y nodos</h2>
+    <p>Los nodos se comunican por HTTP(S). Cuando un nodo mina o recibe un bloque nuevo, lo anuncia a sus pares. Un par que reciba un bloque que no encaja con su cadena se sincroniza con quien se lo envió. Las transacciones se difunden de la misma forma.</p>
+    <p>Hay tres redes independientes, cada una con su propio génesis y <code>CHAIN_ID</code>:</p>
+    <ul>
+      <li><strong>main:</strong> la red real.</li>
+      <li><strong>test:</strong> red pública de pruebas, con las mismas reglas y monedas sin valor.</li>
+      <li><strong>regtest:</strong> red local de desarrollo, con minado instantáneo.</li>
+    </ul>
+    <p>Los mineros eligen las transacciones con mayor comisión, respetando el orden de nonce de cada remitente. La comisión mínima (0,00001 WKA) y el límite del mempool protegen contra el spam. Los nodos públicos limitan las peticiones por IP y exigen un token para minar por API.</p>
+
+    <h2 id="wallets">9. Wallets</h2>
+    <p>Las claves privadas se guardan siempre cifradas: la contraseña se convierte en una clave con <strong>scrypt</strong> (N = 2¹⁷, r = 8, p = 1) y la clave privada se cifra con <strong>AES-256-GCM</strong>, que además detecta cualquier alteración del archivo. Las transacciones se firman en el equipo del usuario: la clave privada nunca se envía a un nodo.</p>
+
+    <h2 id="limitaciones">10. Riesgos y limitaciones</h2>
+    <p>Como todo proyecto serio, documentamos los riesgos conocidos y cómo se mitigan:</p>
+    <ul>
+      <li><strong>Seguridad según la potencia de minado.</strong> Como toda red de prueba de trabajo, WillkaCoin es tan segura como la potencia que la protege. Al inicio, con pocos mineros, un actor con mucha potencia podría alterar los bloques más recientes. La finalidad a 100 bloques limita ese daño, pero no lo elimina para pagos con pocas confirmaciones.</li>
+      <li><strong>Pocos nodos al inicio.</strong> La descentralización real llega cuando muchas personas independientes operan nodos.</li>
+      <li><strong>Sin auditoría externa todavía.</strong> El código tiene pruebas automáticas, pero aún no ha sido auditado por un tercero independiente. Está en la hoja de ruta.</li>
+      <li><strong>Escalabilidad.</strong> Los nodos guardan los bloques en un archivo de solo-agregar y se sincronizan por tandas de 500 bloques, pero mantienen la cadena en memoria. Con el crecimiento de la red se migrará a una base de datos indexada.</li>
+      <li><strong>Bloques más rápidos que Bitcoin.</strong> Con un bloque por minuto, a veces dos mineros encuentran un bloque casi a la vez. La regla de más trabajo lo resuelve en el bloque siguiente, pero conviene esperar unas confirmaciones antes de dar un pago por recibido.</li>
+    </ul>
+
+    <h2 id="parametros">11. Parámetros de la red principal</h2>
+    <div class="tw"><table>
+      <tbody>
+        <tr><td>Símbolo</td><td><code>WKA</code></td></tr>
+        <tr><td>Suministro máximo</td><td>21.000.000 WKA</td></tr>
+        <tr><td>Decimales</td><td>8</td></tr>
+        <tr><td>Era de lanzamiento</td><td>Bloques 1–11.000: 100 WKA por bloque</td></tr>
+        <tr><td>Bloques 11.001–11.043</td><td>1 WKA por bloque (reglas originales)</td></tr>
+        <tr><td>Era Andina (desde 11.044)</td><td>5 WKA por bloque</td></tr>
+        <tr><td>Halving</td><td>Cada 1.990.000 bloques (≈ 3,8 años)</td></tr>
+        <tr><td>Tiempo objetivo por bloque</td><td>60 segundos (10 s en la era de lanzamiento)</td></tr>
+        <tr><td>Dificultad inicial de la Era Andina</td><td>512</td></tr>
+        <tr><td>Ajuste de dificultad</td><td>LWMA, cada bloque, ventana de 60</td></tr>
+        <tr><td>Prueba de trabajo</td><td>SHA-256, target de 256 bits</td></tr>
+        <tr><td>Firmas</td><td>ECDSA secp256k1</td></tr>
+        <tr><td>Finalidad</td><td>100 bloques (≈ 1 h 40 min)</td></tr>
+        <tr><td>Regla de tiempo</td><td>Mediana de 11 bloques; máximo 2 min en el futuro</td></tr>
+        <tr><td>Comisión mínima</td><td>0,00001 WKA</td></tr>
+        <tr><td>Transacciones por bloque</td><td>Hasta 500</td></tr>
+        <tr><td>Nota por pago</td><td>Hasta 80 caracteres</td></tr>
+        <tr><td>CHAIN_ID</td><td><code>willka-main-1</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="box warn"><p><strong>Aviso:</strong> WillkaCoin es software experimental de código abierto. Este documento describe su funcionamiento técnico. No constituye una oferta de valores ni asesoría financiera, y no se promete ningún precio ni rentabilidad. Los criptoactivos son de alto riesgo.</p></div>
+  </article>
+</div>
+
+<footer>WillkaCoin · Hecho con orgullo en los Andes del Perú 🇵🇪 · <a href="/">willkacoin.com</a></footer>
+</body>
+</html>

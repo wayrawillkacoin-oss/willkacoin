@@ -1,0 +1,25 @@
+# Servicio systemd para un nodo público de WillkaCoin en un VPS Linux (Ubuntu/Debian).
+# Instalación: ver DESPLIEGUE.md
+[Unit]
+Description=Nodo WillkaCoin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=willkacoin
+WorkingDirectory=/opt/willkacoin
+EnvironmentFile=/etc/willkacoin.env
+ExecStart=/usr/bin/node /opt/willkacoin/willka.js nodo
+Restart=always
+RestartSec=5
+
+# Endurecimiento
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/willkacoin
+
+[Install]
+WantedBy=multi-user.target

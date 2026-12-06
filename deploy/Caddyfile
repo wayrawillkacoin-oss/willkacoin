@@ -1,0 +1,13 @@
+# Caddy: HTTPS automático (Let's Encrypt) delante del nodo WillkaCoin.
+# La web principal (willkacoin.com) vive en Vercel; este servidor atiende node.willkacoin.com.
+# Copiar a /etc/caddy/Caddyfile y ejecutar: systemctl reload caddy
+
+node.willkacoin.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3001
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}

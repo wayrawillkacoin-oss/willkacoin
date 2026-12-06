@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wallet WillkaCoin</title>
+<meta name="description" content="La wallet oficial de WillkaCoin: envía y recibe WKA con código QR. Tus claves nunca salen de tu dispositivo.">
+<meta name="theme-color" content="#0f0c07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/wallet/manifest.json">
+<link rel="icon" href="/favicon.ico?v=7" sizes="any">
+<link rel="icon" href="/img/willkacoin-isotipo.svg?v=7" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/willkacoin-icon-180.png?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wallet/wallet.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Barra superior -->
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/willkacoin-icon-192.png?v=7" alt="">Willka<span>Wallet</span></a>
+    <span class="net" id="net"><i></i><b>Conectando…</b></span>
+  </header>
+
+  <!-- Bienvenida -->
+  <section class="view" id="v-welcome" hidden>
+    <div class="halo"><span class="orbit"><i></i></span>
+      <img class="hero-coin" src="/img/willkacoin-logo-512.png?v=7" width="220" height="220" alt=""></div>
+    <h1>Tu WillkaCoin,<br>en tu bolsillo</h1>
+    <p class="muted">Envía y recibe WKA desde tu celular. Tus claves se crean y se guardan cifradas solo en este dispositivo: nadie más, ni siquiera nosotros, puede tocar tus fondos.</p>
+    <button class="btn gold block" data-go="create">Crear mi wallet</button>
+    <button class="btn ghost block" data-go="import">Ya tengo una wallet</button>
+    <ul class="ticks">
+      <li>Cifrado AES-256 en tu dispositivo</li>
+      <li>Pagos con código QR</li>
+      <li>Compatible con la wallet de computadora</li>
+    </ul>
+  </section>
+
+  <!-- Crear: respaldo -->
+  <section class="view" id="v-create" hidden>
+    <button class="back" data-go="welcome">← Atrás</button>
+    <div class="stepper"><i class="on"></i><i></i></div>
+    <h2>1. Guarda tu clave secreta</h2>
+    <p class="muted">Esta clave <strong>es</strong> tu dinero. Si pierdes el celular, solo con ella recuperas tus WKA. Escríbela en papel y guárdala en un lugar seguro.</p>
+    <div class="secret" id="secret-box">
+      <code id="secret"></code>
+      <div class="veil" id="veil"><button class="btn ghost sm" id="reveal">👁 Mostrar clave</button></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" id="copy-secret">Copiar</button>
+      <button class="btn ghost sm" id="download-secret">Descargar respaldo</button>
+    </div>
+    <div class="warn">⚠️ Nunca la compartas. Nadie de WillkaCoin te la pedirá jamás.</div>
+    <label class="check"><input type="checkbox" id="saved"> Guardé mi clave en un lugar seguro</label>
+    <button class="btn gold block" id="to-password" disabled>Continuar</button>
+  </section>
+
+  <!-- Importar -->
+  <section class="view" id="v-import" hidden>
+    <button class="back" data-go="welcome">← Atrás</button>
+    <h2>Importar wallet</h2>
+    <p class="muted">Pega tu clave privada de 64 caracteres. Si la tienes en la computadora, obtenla con <code>node willka.js wallet exportar &lt;nombre&gt;</code>.</p>
+    <textarea id="import-key" rows="3" placeholder="Clave privada (64 caracteres)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p class="err" id="import-err"></p>
+    <button class="btn gold block" id="import-go">Continuar</button>
+  </section>
+
+  <!-- Contraseña nueva -->
+  <section class="view" id="v-password" hidden>
+    <button class="back" id="pw-back">← Atrás</button>
+    <div class="stepper"><i class="on"></i><i class="on"></i></div>
+    <h2>2. Protege tu wallet</h2>
+    <p class="muted">Esta contraseña bloquea la wallet en este dispositivo. Usa al menos 8 caracteres.</p>
+    <input type="password" id="pw1" placeholder="Contraseña" autocomplete="new-password">
+    <input type="password" id="pw2" placeholder="Repite la contraseña" autocomplete="new-password">
+    <div class="meter"><i id="meter"></i></div>
+    <p class="err" id="pw-err"></p>
+    <button class="btn gold block" id="pw-go">Crear wallet</button>
+  </section>
+
+  <!-- Desbloquear -->
+  <section class="view" id="v-unlock" hidden>
+    <div class="halo sm"><span class="orbit"><i></i></span>
+      <img class="hero-coin sm" src="/img/willkacoin-logo-256.png?v=7" width="120" height="120" alt=""></div>
+    <h2>Bienvenido de vuelta</h2>
+    <p class="muted mono" id="unlock-addr"></p>
+    <input type="password" id="unlock-pw" placeholder="Contraseña" autocomplete="current-password">
+    <p class="err" id="unlock-err"></p>
+    <button class="btn gold block" id="unlock-go">Desbloquear</button>
+    <button class="link" id="forget">Usar otra wallet</button>
+  </section>
+
+  <!-- Inicio -->
+  <section class="view" id="v-home" hidden>
+    <div class="card">
+      <div class="card-top"><span>Saldo disponible</span><img src="/img/willkacoin-icon-192.png?v=7" alt=""></div>
+      <div class="balance"><b id="bal">0</b> <span>WKA</span></div>
+      <div class="pending" id="pending" hidden></div>
+      <button class="addr" id="card-addr" title="Copiar dirección"></button>
+    </div>
+    <div class="actions">
+      <button data-sheet="send"><i>↑</i>Enviar</button>
+      <button data-sheet="receive"><i>↓</i>Recibir</button>
+      <button id="scan-btn" hidden><i>⌗</i>Escanear</button>
+      <button data-sheet="settings"><i>⚙</i>Ajustes</button>
+    </div>
+    <div class="claim-box" id="claim-box" hidden>
+      <div><b>🪢 Tu Tocapu Guardián te espera</b><span id="claim-text"></span></div>
+      <button class="btn gold sm" id="claim-btn">Reclamar</button>
+    </div>
+    <h3 class="sec">Mi colección <span class="muted" id="coll-count"></span></h3>
+    <div id="collection" class="collection"></div>
+    <h3 class="sec">Actividad</h3>
+    <div id="activity" class="activity"></div>
+  </section>
+
+</div>
+
+<!-- Hojas inferiores -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet" id="s-send" hidden>
+  <div class="grab"></div>
+  <h2>Enviar WKA</h2>
+  <label>Para</label>
+  <div class="field-row">
+    <input id="to" placeholder="Dirección WKA…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="icon" id="paste" title="Pegar">📋</button>
+    <button class="icon" id="scan-to" title="Escanear QR" hidden>⌗</button>
+  </div>
+  <label>Monto</label>
+  <div class="field-row">
+    <input id="amount" inputmode="decimal" placeholder="0.00">
+    <button class="pill-btn" id="max">Máx</button>
+  </div>
+  <p class="hint" id="avail"></p>
+  <label>Nota <span class="muted">(opcional, se guarda en la cadena)</span></label>
+  <input id="memo" maxlength="80" placeholder="Ej: Factura 123">
+  <label>Velocidad</label>
+  <div class="seg" id="fee">
+    <button data-fee="10000" class="on">Normal<small>0.0001 WKA</small></button>
+    <button data-fee="100000">Prioritaria<small>0.001 WKA</small></button>
+  </div>
+  <p class="err" id="send-err"></p>
+  <button class="btn gold block" id="review">Revisar pago</button>
+</div>
+
+<div class="sheet" id="s-review" hidden>
+  <div class="grab"></div>
+  <h2>Confirma el pago</h2>
+  <div class="big-amount"><b id="r-amount"></b> WKA</div>
+  <dl class="review">
+    <dt>Para</dt><dd class="mono" id="r-to"></dd>
+    <dt>Comisión</dt><dd id="r-fee"></dd>
+    <dt>Nota</dt><dd id="r-memo"></dd>
+    <dt>Total</dt><dd id="r-total"></dd>
+  </dl>
+  <p class="hint">Revisa bien la dirección: los pagos en blockchain no se pueden revertir.</p>
+  <p class="err" id="r-err"></p>
+  <button class="btn gold block" id="confirm">Enviar ahora</button>
+  <button class="btn ghost block" data-sheet="send">Editar</button>
+</div>
+
+<div class="sheet" id="s-done" hidden>
+  <div class="check-anim"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+  <h2 class="center">¡Pago enviado!</h2>
+  <p class="muted center" id="done-text"></p>
+  <a class="btn ghost block" id="done-link" target="_blank" rel="noopener">Ver en el explorador</a>
+  <button class="btn gold block" data-close>Listo</button>
+</div>
+
+<div class="sheet" id="s-receive" hidden>
+  <div class="grab"></div>
+  <h2>Recibir WKA</h2>
+  <div class="qr" id="qr"></div>
+  <button class="addr full" id="recv-addr" title="Copiar"></button>
+  <div class="row">
+    <button class="btn ghost sm" id="copy-addr">Copiar dirección</button>
+    <button class="btn ghost sm" id="share" hidden>Compartir</button>
+  </div>
+  <details class="req">
+    <summary>Pedir un monto específico</summary>
+    <div class="field-row"><input id="req-amount" inputmode="decimal" placeholder="Monto en WKA"><input id="req-memo" maxlength="80" placeholder="Concepto"></div>
+    <p class="hint">El código QR se actualiza al escribir. Quien lo escanee verá el monto y el concepto ya llenos.</p>
+  </details>
+</div>
+
+<div class="sheet" id="s-settings" hidden>
+  <div class="grab"></div>
+  <h2>Ajustes</h2>
+  <label>Nodo de la red</label>
+  <div class="field-row"><input id="node-url" autocomplete="off" spellcheck="false"><button class="pill-btn" id="node-save">Guardar</button></div>
+  <p class="hint">Por defecto: https://node.willkacoin.com</p>
+  <button class="btn ghost block" id="show-key">Ver mi clave secreta</button>
+  <div class="secret" id="settings-secret" hidden><code id="settings-key"></code></div>
+  <button class="btn ghost block" id="lock">🔒 Bloquear ahora</button>
+  <button class="btn danger block" id="wipe">Borrar wallet de este dispositivo</button>
+  <p class="hint center">WillkaWallet 1.0 · Tus claves nunca salen de este dispositivo.</p>
+</div>
+
+<div class="sheet" id="s-tocapu" hidden>
+  <div class="grab"></div>
+  <div class="tocapu-big" id="tp-art"></div>
+  <h2 class="center" id="tp-name"></h2>
+  <div class="tp-tier" id="tp-tier"></div>
+  <dl class="review">
+    <dt>Paleta</dt><dd id="tp-pal"></dd>
+    <dt>Motivo</dt><dd id="tp-motif"></dd>
+    <dt>Origen</dt><dd id="tp-origin"></dd>
+    <dt>Edición</dt><dd id="tp-edition"></dd>
+  </dl>
+  <label>Regalar o vender a</label>
+  <div class="field-row"><input id="tp-to" placeholder="Dirección WKA…" autocomplete="off" spellcheck="false"><button class="pill-btn" id="tp-send">Enviar</button></div>
+  <p class="hint">Solo se mueve la pieza: comisión 0.0001 WKA. La transferencia es irreversible.</p>
+  <p class="err" id="tp-err"></p>
+</div>
+
+<div class="sheet" id="s-scan" hidden>
+  <div class="grab"></div>
+  <h2>Escanear código QR</h2>
+  <video id="cam" playsinline muted></video>
+  <p class="hint center">Apunta la cámara al código QR de cobro.</p>
+  <button class="btn ghost block" data-close>Cancelar</button>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/wallet/vendor/qrcode-generator-1.4.4.js"></script>
+<script type="module" src="/wallet/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://willkacoin.com/sitemap.xml

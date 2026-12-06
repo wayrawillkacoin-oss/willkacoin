@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WillkaCoin (WKA) — El oro digital de los Andes</title>
+<meta name="description" content="WillkaCoin es una criptomoneda nacida en los Andes: 21 millones de monedas, un bloque por minuto, minado SHA-256 que se vuelve más difícil a medida que llegan mineros y halving cada ~3,8 años. Código abierto.">
+<meta name="theme-color" content="#0f0c07">
+<link rel="icon" href="/favicon.ico?v=7" sizes="any">
+<link rel="icon" href="/img/willkacoin-isotipo.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="/img/willkacoin-icon-32.png?v=7" type="image/png" sizes="32x32">
+<link rel="icon" href="/img/willkacoin-icon-192.png?v=7" type="image/png" sizes="192x192">
+<link rel="icon" href="/img/willkacoin-icon-512.png?v=7" type="image/png" sizes="512x512">
+<link rel="canonical" href="https://willkacoin.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://willkacoin.com/#org","name":"WillkaCoin","url":"https://willkacoin.com/","logo":"https://willkacoin.com/img/willkacoin-icon-512.png","sameAs":["https://x.com/WayraWillkaCoin"]},
+ {"@type":"WebSite","@id":"https://willkacoin.com/#web","name":"WillkaCoin","alternateName":"WillkaCoin (WKA)","url":"https://willkacoin.com/","publisher":{"@id":"https://willkacoin.com/#org"}}
+]}
+</script>
+<link rel="apple-touch-icon" href="/img/willkacoin-icon-180.png?v=7">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://willkacoin.com/">
+<meta property="og:title" content="WillkaCoin (WKA) — El oro digital de los Andes">
+<meta property="og:description" content="21 millones de monedas. Un bloque por minuto. Halving cada ~3,8 años. Nacida en los Andes.">
+<meta property="og:image" content="https://willkacoin.com/img/og-willkacoin.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0c07; --bg2: #15110a; --card: #1b160d; --line: #33291a;
+    --text: #f3ead6; --muted: #b3a689; --gold: #f2c14e; --gold2: #d9a032; --gold-deep: #8a5a14;
+    --ok: #7fd19b; --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: Cinzel, Georgia, serif; letter-spacing: .02em; line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); color: var(--gold); }
+  .eyebrow { color: var(--gold2); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; margin: 0 0 10px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 640px; }
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+
+  /* Navegación */
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 18px; }
+  .brand img { width: 32px; height: 32px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  @media (max-width: 1100px) and (min-width: 761px) { nav .links a[href="#bitcoin"], nav .links a[href="#seguridad"] { display: none; } }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 15px; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: linear-gradient(180deg, #ffd978, var(--gold2)); color: #231a08; box-shadow: 0 8px 30px -10px rgba(242, 193, 78, .55); }
+  .btn.ghost { border-color: var(--line); color: var(--text); background: var(--card); }
+  .btn:hover { filter: brightness(1.07); }
+
+  /* Portada */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 88px; border-top: 0; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 900px; height: 900px; background: radial-gradient(closest-side, rgba(242, 193, 78, .16), transparent); pointer-events: none; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; position: relative; }
+  .hero .wrap.facts-wrap { display: block; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 72px); background: linear-gradient(180deg, #fff3c4, var(--gold) 55%, var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .tag { font-family: Cinzel, Georgia, serif; font-size: clamp(20px, 2.6vw, 28px); color: var(--text); margin: 14px 0 18px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .coin { width: min(460px, 100%); filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .6)) drop-shadow(0 0 40px rgba(242, 193, 78, .18)); animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+  @media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .coin-wrap { margin: 0 auto; width: min(320px, 80%); order: -1; } }
+
+  /* Portada animada */
+  .coin-wrap { position: relative; width: min(460px, 100%); margin-left: auto; display: grid; place-items: center; }
+  .coin-wrap .coin { width: 84%; margin: 8% 0; position: relative; z-index: 1; }
+  .coin-wrap::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(242, 193, 78, .38), transparent 72%); animation: pulse 4.5s ease-in-out infinite; }
+  .ring { position: absolute; inset: 1%; border-radius: 50%; border: 1px dashed rgba(242, 193, 78, .35); animation: spin2 50s linear infinite; }
+  .ring.r2 { inset: 5.5%; border: 1px solid rgba(242, 193, 78, .14); animation-duration: 24s; animation-direction: reverse; }
+  .ring i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 14px 4px rgba(242, 193, 78, .8); }
+  .ring.r2 i { top: auto; bottom: -4px; width: 7px; height: 7px; }
+  @keyframes pulse { 50% { transform: scale(1.08); opacity: .65; } }
+  .hero h1 { background: linear-gradient(100deg, var(--gold2) 0%, var(--gold) 30%, #fff6d2 45%, var(--gold) 60%, var(--gold2) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: shine 6s ease-in-out infinite; }
+  @keyframes shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+  .sparks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .sparks span { position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%; background: #ffd978; box-shadow: 0 0 8px 2px rgba(242, 193, 78, .6); opacity: 0; animation: rise linear infinite; }
+  @keyframes rise { 10% { opacity: .9; } 80% { opacity: .5; } 100% { transform: translate(var(--dx, 20px), -110vh); opacity: 0; } }
+  .hero .rv { opacity: 0; transform: translateY(18px); animation: up .8s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 120ms); }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .hero .fact { position: relative; overflow: hidden; background: linear-gradient(160deg, #221a0c, #120e07); transition: transform .3s, box-shadow .3s; }
+  .hero .fact:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(242, 193, 78, .5); }
+  .hero .fact b { font-variant-numeric: tabular-nums; white-space: nowrap; background: linear-gradient(180deg, #fff3c4, var(--gold) 60%, var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .glow::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--gold) 85%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 6s linear infinite; pointer-events: none; }
+  .glow:nth-child(2)::before { animation-delay: -1.5s; } .glow:nth-child(3)::before { animation-delay: -3s; } .glow:nth-child(4)::before { animation-delay: -4.5s; }
+  @media (prefers-reduced-motion: reduce) { .coin-wrap::before, .ring, .hero h1, .sparks, .glow::before { animation: none; } .sparks { display: none; } .hero .rv { animation: none; opacity: 1; transform: none; } }
+
+  /* Cifras */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .fact b { display: block; font-family: Cinzel, Georgia, serif; font-size: 26px; color: var(--gold); }
+  .fact span { color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Red en vivo */
+  .live { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+  .live .fact b { font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 24px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-top: 18px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--ok); box-shadow: 0 0 0 4px rgba(127, 209, 155, .15); }
+  .halving { margin-top: 16px; padding: 18px 20px; border: 1px solid #3a2d14; border-radius: 16px; background: linear-gradient(160deg, #1f190e, #15110a); }
+  .hv-top, .hv-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .hv-k { color: #f2c14e; font-weight: 700; letter-spacing: .02em; }
+  .hv-v b, .hv-foot b { color: #fff; font-variant-numeric: tabular-nums; }
+  .hv-foot { margin-top: 10px; font-size: 14px; color: #bfae8a; }
+  .hv-bar { margin-top: 12px; height: 10px; border-radius: 99px; background: #2a2112; overflow: hidden; }
+  .hv-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #b8862b, #f2c14e, #ffe39a); box-shadow: 0 0 14px #f2c14e88; transition: width 1.2s cubic-bezier(.2, .7, .2, 1); }
+  @media (max-width: 860px) { .live { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Ventajas */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .card h3 { font-size: 19px; color: var(--text); margin: 12px 0 8px; }
+  .card p { color: var(--muted); margin: 0; font-size: 15px; }
+  .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(242, 193, 78, .12); color: var(--gold); font-size: 20px; }
+  @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr; } }
+
+  /* Comparación */
+  .tablewrap { overflow-x: auto; margin-top: 36px; border: 1px solid var(--line); border-radius: 18px; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  thead th { background: var(--bg2); color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  thead th.us { color: var(--gold); }
+  td.us { color: var(--text); font-weight: 500; background: rgba(242, 193, 78, .05); }
+  td.them { color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .win { color: var(--ok); font-weight: 700; margin-right: 6px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  /* Empezar */
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 32px; counter-reset: s; }
+  .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .step::before { counter-increment: s; content: counter(s); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: Cinzel, serif; font-weight: 700; color: #231a08; background: linear-gradient(180deg, #ffd978, var(--gold2)); }
+  .step h3 { font-family: Inter, sans-serif; font-size: 17px; letter-spacing: 0; margin-bottom: 6px; }
+  .step p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .code { position: relative; background: #0a0805; border: 1px solid var(--line); border-radius: 12px; padding: 12px 70px 12px 14px; font-family: var(--mono); font-size: 14px; color: #f6e7bf; overflow-x: auto; white-space: pre; }
+  .copy { position: absolute; top: 8px; right: 8px; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 8px; font: 12px Inter, sans-serif; padding: 5px 9px; cursor: pointer; }
+
+  /* Emisión */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .bars { display: grid; gap: 10px; }
+  .bar { display: grid; grid-template-columns: 120px 1fr 70px; gap: 12px; align-items: center; font-size: 14px; color: var(--muted); }
+  .bar i { display: block; height: 12px; border-radius: 99px; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
+  .bar b { color: var(--text); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+  /* Preguntas */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  /* Menú en celular: barra deslizable */
+  @media (max-width: 760px) {
+    nav .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    nav .links { display: flex; margin: 0; width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 2px; scrollbar-width: none; }
+    nav .links a { white-space: nowrap; }
+  }
+
+  /* Cómo funciona: línea de tiempo */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  .timeline::before { content: ""; position: absolute; top: 27px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--ok)); }
+  .tl { position: relative; text-align: center; padding: 0 8px; }
+  .tl .n { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--card); border: 2px solid var(--gold); position: relative; }
+  .tl:last-child .n { border-color: var(--ok); }
+  .tl .when { font-family: Cinzel, Georgia, serif; color: var(--gold); font-size: 22px; font-weight: 700; }
+  .tl:last-child .when { color: var(--ok); }
+  .tl h3 { font-family: Inter, sans-serif; font-size: 17px; letter-spacing: 0; margin: 6px 0; }
+  .tl p { color: var(--muted); font-size: 15px; margin: 0; }
+  @media (max-width: 760px) {
+    .timeline { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .timeline::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--gold-deep), var(--gold), var(--ok)); }
+    .tl { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; text-align: left; padding: 0; }
+    .tl .n { margin: 0; }
+  }
+
+  /* Gráfico de emisión */
+  .chart { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 10px; margin: 0; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .axis { fill: var(--muted); font: 12px Inter, sans-serif; }
+  .chart .grid line { stroke: var(--line); stroke-width: 1; }
+  .chart .lbl { fill: var(--text); font: 600 12px Inter, sans-serif; }
+  .chart figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  /* Vitrina final */
+  #vitrina { position: relative; overflow: hidden; padding: 72px 0 96px; background: radial-gradient(900px 420px at 50% 0%, rgba(242, 193, 78, .10), transparent 70%); }
+  .marquee { position: relative; overflow: hidden; padding: 10px 0 34px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .mtrack { display: flex; gap: 18px; width: max-content; animation: slide 60s linear infinite; }
+  .marquee.rev .mtrack { animation-direction: reverse; animation-duration: 75s; }
+  .marquee:hover .mtrack { animation-play-state: paused; }
+  .mtrack figure { margin: 0; width: 132px; flex: none; transition: transform .3s; }
+  .mtrack figure:hover { transform: translateY(-6px) scale(1.06); }
+  .mtrack svg { width: 132px; height: 132px; display: block; border-radius: 18px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .9); }
+  .mtrack figcaption { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .mtrack .legendario svg, .mtrack .única svg { box-shadow: 0 0 0 1px var(--gold), 0 0 28px -4px rgba(242, 193, 78, .7); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .vgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 26px 0 0; }
+  .vcard { position: relative; overflow: hidden; border-radius: 20px; padding: 26px 22px; background: linear-gradient(160deg, #221a0c, #120e07); border: 1px solid var(--line); }
+  .vcard::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--gold) 85%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 6s linear infinite; }
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes spin { to { --a: 360deg; } }
+  .vcard b { display: block; font-family: Cinzel, Georgia, serif; font-size: clamp(24px, 2.7vw, 40px); line-height: 1.1; white-space: nowrap; background: linear-gradient(180deg, #fff3c4, var(--gold) 60%, var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .vcard span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .finale { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; margin-top: 56px; padding: 40px 44px; border-radius: 28px; background: radial-gradient(500px 260px at 0% 50%, rgba(242, 193, 78, .18), transparent 70%), linear-gradient(160deg, #1e170b, #0f0b06); border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); }
+  .orb { position: relative; width: 210px; aspect-ratio: 1; }
+  .orb img { width: 100%; height: 100%; border-radius: 50%; animation: turn 9s ease-in-out infinite; filter: drop-shadow(0 0 34px rgba(242, 193, 78, .45)); }
+  .orb::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed rgba(242, 193, 78, .45); animation: spin2 40s linear infinite; }
+  @keyframes turn { 0%, 100% { transform: rotateY(0) } 50% { transform: rotateY(360deg) } }
+  @keyframes spin2 { to { transform: rotate(360deg); } }
+  .finale h2 { margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 42px); }
+  .finale p { color: var(--muted); margin: 0 0 24px; font-size: 17px; max-width: 560px; }
+  .finale .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 900px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .finale { grid-template-columns: minmax(0, 1fr); text-align: center; padding: 32px 22px; gap: 26px; } .orb { width: 160px; margin: 0 auto; } .finale .cta { justify-content: center; } .finale p { margin-left: auto; margin-right: auto; } .mtrack figure, .mtrack svg { width: 104px; } .mtrack svg { height: 104px; } }
+  @media (prefers-reduced-motion: reduce) { .mtrack, .vcard::before, .orb img, .orb::after { animation: none; } }
+
+  /* Botón del menú */
+  .nav-cta { margin-left: 18px; padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; text-decoration: none; color: #231a08; background: linear-gradient(180deg, #ffd978, var(--gold2)); white-space: nowrap; }
+  @media (max-width: 760px) { .nav-cta { margin-left: auto; order: 2; } nav .links { order: 3; } }
+
+  /* Quipu: explicación didáctica */
+  .quipu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; position: relative; }
+  .qcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; position: relative; }
+  .qcard .k { font-size: 30px; }
+  .qcard .term { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold2); }
+  .qcard h3 { font-family: Inter, sans-serif; letter-spacing: 0; font-size: 18px; margin: 4px 0 8px; }
+  .qcard p { color: var(--muted); font-size: 15px; margin: 0; }
+  .cord { height: 6px; margin: 26px 0 0; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--gold-deep) 0 22px, var(--gold) 22px 30px); opacity: .55; }
+  @media (max-width: 900px) { .quipu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .quipu { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Presentación de la wallet */
+  .wp { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .wp ul { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px; }
+  .wp li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; color: var(--text); }
+  .wp li b { color: var(--gold); }
+  .wp li span { color: var(--muted); display: block; font-size: 15px; }
+  .phone { width: min(300px, 100%); margin: 0 auto; aspect-ratio: 9 / 18.5; border-radius: 42px; padding: 12px; background: linear-gradient(160deg, #3a2e1c, #120e08); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px #4a3b22, 0 0 60px -10px rgba(242, 193, 78, .25); }
+  .screen { height: 100%; border-radius: 32px; overflow: hidden; background: radial-gradient(400px 300px at 80% -10%, rgba(242, 193, 78, .14), transparent 60%), #0b0905; padding: 34px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .mini-top { display: flex; justify-content: space-between; align-items: center; font: 700 13px Cinzel, Georgia, serif; }
+  .mini-top i { font: 500 10px Inter, sans-serif; color: var(--ok); font-style: normal; }
+  .mini-card { border-radius: 18px; padding: 16px; color: #2a1d06; background: radial-gradient(120% 140% at 0% 0%, #fff2c2 0%, #f5c955 38%, #d39a2c 70%, #9b6a1c 100%); }
+  .mini-card small { font-size: 10px; font-weight: 600; opacity: .75; }
+  .mini-card b { display: block; font: 700 30px/1.1 Cinzel, Georgia, serif; margin: 4px 0 8px; }
+  .mini-card code { font-size: 9px; background: rgba(42, 29, 6, .12); padding: 4px 6px; border-radius: 6px; }
+  .mini-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini-actions span { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 0; text-align: center; font-size: 10px; font-weight: 600; }
+  .mini-actions span::before { content: attr(data-i); display: block; color: var(--gold); font-size: 14px; }
+  .mini-tx { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 11px; }
+  .mini-tx b { color: var(--ok); }
+  .mini-tx.out b { color: var(--text); }
+  .mini-tx small { display: block; color: var(--muted); font-size: 9px; }
+  @media (max-width: 860px) { .wp { grid-template-columns: minmax(0, 1fr); } .phone { order: -1; width: min(260px, 80%); } }
+
+  /* Dos caminos para empezar */
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 32px 0 8px; }
+  .path { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .path.main { border-color: var(--gold); background: linear-gradient(180deg, rgba(242, 193, 78, .08), var(--card)); }
+  .path .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: rgba(242, 193, 78, .14); color: var(--gold); }
+  .path h3 { font-size: 22px; margin: 12px 0 8px; }
+  .path p { color: var(--muted); margin: 0 0 18px; }
+  .path ol { color: var(--muted); padding-left: 20px; margin: 0 0 20px; }
+  .sub-h { font-family: Inter, sans-serif; font-size: 18px; letter-spacing: 0; margin: 40px 0 0; color: var(--text); }
+  @media (max-width: 760px) { .paths { grid-template-columns: minmax(0, 1fr); } }
+
+  .motto { margin: 34px 0 0; padding: 26px 28px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(242, 193, 78, .1), transparent); text-align: center; }
+  .motto p { margin: 0 0 8px; font: 700 clamp(20px, 3vw, 28px)/1.3 Cinzel, Georgia, serif; color: var(--gold); letter-spacing: .04em; }
+  .motto span { color: var(--muted); font-size: 15px; display: block; max-width: 640px; margin: 0 auto; }
+
+  .trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--muted); font-size: 14px; }
+  .trust li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 6px; }
+  .sec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 36px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .sec { background: var(--card); padding: 22px; }
+  .sec b { display: block; color: var(--gold); font-size: 16px; margin-bottom: 6px; }
+  .sec span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 900px) { .sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .sec-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .tgal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+  .tpiece { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px; text-align: center; }
+  .tpiece svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .tpiece.única, .tpiece.legendario { border-color: var(--gold); box-shadow: 0 0 30px -12px rgba(242, 193, 78, .6); }
+  .tpiece figcaption { font-size: 13px; margin-top: 8px; color: var(--text); }
+  .tpiece figcaption span { display: block; color: var(--muted); font-size: 11px; }
+  .tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .tcol { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .tcol b { display: block; color: var(--gold); margin-bottom: 4px; }
+  .tcol span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 900px) { .tgal { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tgrid { grid-template-columns: minmax(0, 1fr); } }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: grid; gap: 14px; }
+  footer .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+  /* ===== Pulido general: brillo, movimiento y profundidad ===== */
+  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--gold-deep), var(--gold), #fff3c4); z-index: 20; box-shadow: 0 0 10px rgba(242, 193, 78, .7); }
+  section { position: relative; border-top: 0; }
+  section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(1120px, 92%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--line) 15%, var(--gold-deep) 50%, var(--line) 85%, transparent); }
+  section:nth-of-type(odd) { background: radial-gradient(700px 360px at 100% 0%, rgba(242, 193, 78, .06), transparent 70%); }
+  section:nth-of-type(even) { background: radial-gradient(700px 360px at 0% 10%, rgba(242, 193, 78, .05), transparent 70%); }
+  h2 { background: linear-gradient(180deg, #fff1c0, var(--gold) 55%, var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .hero .eyebrow::before { display: none; }
+
+  /* Tarjetas: elevación y foco de luz que sigue al mouse */
+  .card, .qcard, .tcol, .path, .step, .sec, .tpiece, .live .fact, .vcard, details { position: relative; transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s; }
+  .card, .qcard, .tcol, .path, .sec, .live .fact { overflow: hidden; background: linear-gradient(160deg, #1f190e, #15110a); }
+  .card::after, .qcard::after, .tcol::after, .path::after, .step::after, .sec::after, .live .fact::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(242, 193, 78, .13), transparent 65%); }
+  .card:hover::after, .qcard:hover::after, .tcol:hover::after, .path:hover::after, .step:hover::after, .sec:hover::after, .live .fact:hover::after { opacity: 1; }
+  .card:hover, .qcard:hover, .tcol:hover, .path:hover, .tpiece:hover, .live .fact:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .9), 0 0 32px -14px rgba(242, 193, 78, .45); }
+  .step:hover { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+  .ico { background: radial-gradient(circle at 30% 25%, rgba(255, 224, 138, .35), rgba(242, 193, 78, .08) 70%); border: 1px solid rgba(242, 193, 78, .3); box-shadow: 0 0 22px -6px rgba(242, 193, 78, .45); transition: transform .4s; }
+  .card:hover .ico { transform: scale(1.12) rotate(-6deg); }
+  .qcard .k { display: inline-block; transition: transform .4s; }
+  .qcard:hover .k { transform: scale(1.15) rotate(6deg); }
+  .tpiece { transition: transform .35s, box-shadow .35s; }
+  .tpiece:hover { transform: translateY(-6px) rotate(-1.5deg) scale(1.03); }
+  .btn { transition: transform .25s, box-shadow .25s, filter .25s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { position: relative; overflow: hidden; }
+  .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: sweep 4.5s ease-in-out infinite; }
+  @keyframes sweep { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+  /* Aparición al hacer scroll */
+  .anim .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+  .anim .reveal.in { opacity: 1; transform: none; }
+
+  /* Línea de tiempo que se dibuja */
+  .timeline::before { transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.2, .7, .2, 1) .2s; }
+  .anim .timeline:not(.in)::before { transform: scaleX(0); }
+  .tl .n { box-shadow: 0 0 0 6px rgba(242, 193, 78, .07), 0 0 26px -6px rgba(242, 193, 78, .6); animation: beat 3s ease-in-out infinite; }
+  .tl:nth-child(2) .n { animation-delay: .6s; } .tl:nth-child(3) .n { animation-delay: 1.2s; box-shadow: 0 0 0 6px rgba(127, 209, 155, .08), 0 0 26px -6px rgba(127, 209, 155, .6); }
+  @keyframes beat { 50% { transform: scale(1.08); } }
+  @media (max-width: 760px) { .timeline::before { transform-origin: 50% 0; } .anim .timeline:not(.in)::before { transform: scaleY(0); } }
+
+  /* Red en vivo */
+  .dot { position: relative; }
+  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 2s ease-out infinite; }
+  @keyframes ping { 80%, 100% { transform: scale(2.8); opacity: 0; } }
+  .live .fact b { color: var(--gold); }
+
+  /* Cuerda del quipu animada y lema brillante */
+  .cord { opacity: .8; background-size: 60px 100%; animation: cord 3s linear infinite; box-shadow: 0 0 14px -2px rgba(242, 193, 78, .4); }
+  @keyframes cord { to { background-position: 60px 0; } }
+  .motto { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--gold) 35%, var(--line)); background: radial-gradient(500px 160px at 50% 0%, rgba(242, 193, 78, .16), transparent 70%), #15110a; }
+  .motto p { background: linear-gradient(100deg, var(--gold2) 0%, var(--gold) 30%, #fff6d2 45%, var(--gold) 60%, var(--gold2) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s ease-in-out infinite; }
+
+  /* Comparación con Bitcoin */
+  .tablewrap { background: #13100a; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .9); }
+  tbody tr { transition: background .25s; }
+  tbody tr:hover td { background: rgba(242, 193, 78, .07); }
+  thead th.us { background: linear-gradient(180deg, rgba(242, 193, 78, .16), var(--bg2)); }
+  td.us { box-shadow: inset 1px 0 0 rgba(242, 193, 78, .25), inset -1px 0 0 rgba(242, 193, 78, .25); }
+
+  /* Teléfono flotante */
+  .phone { animation: float2 6s ease-in-out infinite; }
+  @keyframes float2 { 50% { transform: translateY(-12px) rotate(1deg); } }
+  .mini-card { position: relative; overflow: hidden; }
+  .mini-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .5) 48%, transparent 62%); transform: translateX(-120%); animation: sweep 5s ease-in-out infinite 1s; }
+
+  /* Pasos y caminos */
+  .path.main { box-shadow: 0 0 0 1px rgba(242, 193, 78, .25), 0 0 50px -20px rgba(242, 193, 78, .5); }
+  .step::before { box-shadow: 0 0 18px -4px rgba(242, 193, 78, .7); }
+  .code { box-shadow: inset 0 0 0 1px rgba(242, 193, 78, .06); }
+
+  /* Gráfico de emisión: la curva se dibuja */
+  .chart { box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .9), 0 0 60px -30px rgba(242, 193, 78, .35); }
+  .chart .curve { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 0 6px rgba(242, 193, 78, .6)); }
+  .anim .chart:not(.in) .curve { stroke-dashoffset: 1; }
+  .chart path[fill^="url"], .chart circle, .chart .lbl { transition: opacity 1s 1.2s; }
+  .anim .chart:not(.in) path[fill^="url"], .anim .chart:not(.in) circle, .anim .chart:not(.in) .lbl { opacity: 0; }
+
+  /* Preguntas */
+  details { background: linear-gradient(160deg, #1d170d, #15110a); }
+  details[open] { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); box-shadow: inset 3px 0 0 var(--gold); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--gold); border: 1px solid var(--line); font-size: 18px; transition: transform .3s, background .3s; }
+  details[open] summary::after { transform: rotate(45deg); background: rgba(242, 193, 78, .12); }
+  details:hover { border-color: color-mix(in srgb, var(--gold) 30%, var(--line)); }
+
+  /* Banda de Tocapus en la portada */
+  .hero-band { margin-top: 44px; }
+  .hero-band .mtrack { animation-duration: 80s; }
+  .hero-band .mtrack figure, .hero-band .mtrack svg { width: 92px; } .hero-band .mtrack svg { height: 92px; border-radius: 14px; }
+  .hero-band .mtrack figcaption { font-size: 11px; }
+  .hero-band .label { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px; }
+  .hero-band .label b { color: var(--gold); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn.primary::after, .mini-card::after, .phone, .tl .n, .dot::after, .cord, .motto p { animation: none; }
+    .anim .reveal { opacity: 1; transform: none; transition: none; }
+    .anim .timeline:not(.in)::before { transform: none; } .anim .chart:not(.in) .curve { stroke-dashoffset: 0; }
+    .anim .chart:not(.in) path[fill^="url"], .anim .chart:not(.in) circle, .anim .chart:not(.in) .lbl { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="/img/willkacoin-icon-192.png?v=7" alt="">WillkaCoin</a>
+    <div class="links">
+      <a href="#que-es">Qué es</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#bitcoin">vs Bitcoin</a>
+      <a href="#tocapus">Tocapus</a>
+      <a href="#wallet">Wallet</a>
+      <a href="#comercios">Comercios</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="/whitepaper">Documento técnico</a>
+    </div>
+    <a class="nav-cta" href="/wallet">Abrir wallet</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Criptomoneda · Nacida en los Andes</p>
+      <h1 class="rv" style="--d:1">WillkaCoin</h1>
+      <p class="tag rv" style="--d:2">El oro digital de los Andes</p>
+      <p class="lead rv" style="--d:3"><em>Willka</em> significa "sagrado" en quechua. Dinero digital escaso como el oro y rápido como un chasqui: solo existirán 21 millones de WKA, tus pagos se confirman en segundos y nadie puede imprimir más.</p>
+      <div class="cta rv" style="--d:4">
+        <a class="btn primary" href="/wallet">Abrir mi wallet</a>
+        <a class="btn ghost" href="#que-es">¿Qué es WillkaCoin?</a>
+        <a class="btn ghost" href="https://node.willkacoin.com/" id="explorer-link" hidden>Explorador →</a>
+      </div>
+    </div>
+    <div class="coin-wrap rv" style="--d:2"><span class="ring"><i></i></span><span class="ring r2"><i></i></span>
+      <img class="coin" src="/img/willkacoin-logo-512.png?v=7" width="512" height="512" alt="Moneda WillkaCoin: Sapa Inca con mascaipacha y champi, cóndor, llama, puma y Machu Picchu, con la W tocapu al centro y la inscripción Ama sua, Ama llulla, Ama quella"></div>
+  </div>
+  <div class="wrap facts-wrap">
+    <div class="facts">
+      <div class="fact glow"><b data-count="21000000">21.000.000</b><span>WKA en total. Nunca habrá más.</span></div>
+      <div class="fact glow"><b data-count="1" data-suffix=" min">1 min</b><span>por bloque (Bitcoin: 10 min)</span></div>
+      <div class="fact glow"><b data-count="5" data-suffix=" WKA">5 WKA</b><span>por bloque, a la mitad cada ~3,8 años</span></div>
+      <div class="fact glow"><b>0</b><span>monedas en el génesis: todas nacen minando</span></div>
+    </div>
+    <ul class="trust" aria-label="Garantías">
+      <li>Código abierto</li><li>51 pruebas automáticas</li><li>Sin preventa</li><li>Tus llaves, tus monedas</li><li>Criptografía de Bitcoin</li>
+    </ul>
+  </div>
+  <div class="hero-band" aria-hidden="true">
+    <p class="label">Tocapus Génesis · <b>solo 1.111</b> en toda la historia</p>
+    <div class="marquee"><div class="mtrack" id="mq0"></div></div>
+  </div>
+</header>
+
+<section id="que-es">
+  <div class="wrap">
+    <p class="eyebrow">Qué es WillkaCoin</p>
+    <h2>Una blockchain, explicada con un quipu</h2>
+    <p class="lead">Los incas llevaron las cuentas de todo un imperio con quipus: cuerdas con nudos que nadie podía alterar sin que se notara. WillkaCoin funciona igual, pero en digital y a escala mundial.</p>
+    <div class="quipu">
+      <div class="qcard"><div class="k">🧶</div><span class="term">Blockchain</span><h3>El quipu compartido</h3><p>Un registro de todos los pagos. Miles de computadoras guardan la misma copia, así que nadie puede borrarlo ni falsificarlo.</p></div>
+      <div class="qcard"><div class="k">🪢</div><span class="term">Bloque</span><h3>Un nudo cada minuto</h3><p>Los pagos recientes se atan en un nudo nuevo, amarrado al anterior. Cambiar un nudo viejo obligaría a rehacer todos los que siguen.</p></div>
+      <div class="qcard"><div class="k">⛏️</div><span class="term">Minería</span><h3>Los quipucamayoc</h3><p>Los guardianes del quipu. Ponen la potencia de su computadora para atar cada nudo y reciben WKA nuevos como recompensa.</p></div>
+      <div class="qcard"><div class="k">🔑</div><span class="term">Wallet</span><h3>Tu llave personal</h3><p>Solo tú puedes mover tus WKA, porque solo tú tienes la llave que firma tus pagos. Ni nosotros podemos tocarlos.</p></div>
+    </div>
+    <div class="cord" aria-hidden="true"></div>
+    <blockquote class="motto"><p>Ama sua · Ama llulla · Ama quella</p><span>«No robes, no mientas, no seas ocioso». El código moral del Tahuantinsuyo, grabado en nuestra moneda. En WillkaCoin estas reglas no dependen de la buena voluntad de nadie: las cumple el código.</span></blockquote>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>La vida de un pago</h2>
+    <p class="lead">Desde que envías WKA hasta que el pago es imposible de revertir.</p>
+    <div class="timeline">
+      <div class="tl"><div class="n">✍️</div><div><div class="when">0 s</div><h3>Firmas en tu equipo</h3><p>Tu wallet firma el pago con tu clave privada. La clave nunca sale de tu computadora.</p></div></div>
+      <div class="tl"><div class="n">⛏️</div><div><div class="when">~1 min</div><h3>Entra en un bloque</h3><p>Un minero lo incluye en el siguiente bloque y toda la red lo verifica. Ya está confirmado.</p></div></div>
+      <div class="tl"><div class="n">🛡️</div><div><div class="when">~1 h 40 min</div><h3>Es final</h3><p>Tras 100 bloques, ningún nodo acepta deshacerlo. Ni siquiera un atacante con mucha potencia.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="red">
+  <div class="wrap">
+    <p class="eyebrow">Red en vivo</p>
+    <h2>La cadena, en tiempo real</h2>
+    <div class="live">
+      <div class="fact"><b id="l-height">—</b><span>Bloques</span></div>
+      <div class="fact"><b id="l-supply">—</b><span>WKA emitidos</span></div>
+      <div class="fact"><b id="l-diff">—</b><span>Dificultad</span></div>
+      <div class="fact"><b id="l-peers">—</b><span>Nodos conectados</span></div>
+    </div>
+    <div class="halving" id="halving" hidden>
+      <div class="hv-top"><span class="hv-k">⏳ Próximo halving</span><span class="hv-v"><b id="h-left">—</b> bloques · <b id="h-eta">—</b></span></div>
+      <div class="hv-bar"><i id="h-bar"></i></div>
+      <div class="hv-foot"><span>Hoy cada bloque paga <b id="h-now">—</b> WKA</span><span>Después: <b id="h-next">—</b> WKA</span></div>
+    </div>
+    <p class="status"><span class="dot" id="l-dot"></span><span id="l-status">Conectando con la red…</span></p>
+  </div>
+</section>
+
+<section id="ventajas">
+  <div class="wrap">
+    <p class="eyebrow">Por qué WillkaCoin</p>
+    <h2>Lo mejor de Bitcoin, sin sus esperas</h2>
+    <p class="lead">Mantiene lo que hace valioso a Bitcoin (escasez fija, prueba de trabajo SHA-256 y criptografía secp256k1) y corrige lo que más le cuesta: la velocidad, la estabilidad de la dificultad y la certeza de que un pago ya no se puede deshacer.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">⚡</div><h3>Pagos en un minuto</h3><p>Un bloque por minuto: tu pago se confirma 10 veces más rápido que en Bitcoin.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Finalidad garantizada</h3><p>Después de 100 bloques (~1 h 40 min) un pago es definitivo. Ningún nodo acepta reescribir más historia, ni siquiera ante un ataque del 51 %.</p></div>
+      <div class="card"><div class="ico">⚖️</div><h3>Dificultad en cada bloque</h3><p>El algoritmo LWMA ajusta la dificultad bloque a bloque. Si se van o llegan mineros, la red se adapta en minutos, no en semanas.</p></div>
+      <div class="card"><div class="ico">🔐</div><h3>Wallets cifradas siempre</h3><p>Toda wallet nace protegida con contraseña (scrypt + AES-256-GCM). Tu clave privada nunca sale de tu equipo.</p></div>
+      <div class="card"><div class="ico">📝</div><h3>Notas en los pagos</h3><p>Agrega una nota firmada de hasta 80 caracteres: "Factura 123", "Alquiler noviembre". Ideal para negocios.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Tu wallet en el celular</h3><p>WillkaWallet funciona en el navegador, sin instalar nada: envía y recibe con código QR. Tus claves nunca salen de tu teléfono.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bitcoin">
+  <div class="wrap">
+    <p class="eyebrow">Comparación honesta</p>
+    <h2>WillkaCoin frente a Bitcoin</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Bitcoin</th><th class="us">WillkaCoin</th></tr></thead>
+        <tbody>
+          <tr><td>Suministro máximo</td><td class="them">21 millones</td><td class="us">21 millones</td></tr>
+          <tr><td>Tiempo por bloque</td><td class="them">~10 minutos</td><td class="us"><span class="win">✓</span>~1 minuto</td></tr>
+          <tr><td>Ajuste de dificultad</td><td class="them">Cada 2.016 bloques (~2 semanas)</td><td class="us"><span class="win">✓</span>En cada bloque (LWMA)</td></tr>
+          <tr><td>Cuándo un pago es seguro</td><td class="them">Probabilístico: se recomiendan 6 confirmaciones (~1 hora)</td><td class="us"><span class="win">✓</span>Final tras 100 bloques (~1 h 40 min); reorganizaciones más profundas se rechazan</td></tr>
+          <tr><td>Protección entre redes</td><td class="them">Por formato de dirección</td><td class="us"><span class="win">✓</span>Cada firma incluye el ID de la red (anti-replay)</td></tr>
+          <tr><td>Notas en los pagos</td><td class="them">Técnico (OP_RETURN)</td><td class="us"><span class="win">✓</span>Incluidas, hasta 80 caracteres</td></tr>
+          <tr><td>Wallet cifrada</td><td class="them">Opcional, depende de la wallet</td><td class="us"><span class="win">✓</span>Siempre, por defecto</td></tr>
+          <tr><td>Wallet oficial en el celular</td><td class="them">Apps de terceros</td><td class="us"><span class="win">✓</span>WillkaWallet con pagos QR, incluida</td></tr>
+          <tr><td>Explorador de bloques</td><td class="them">Sitios de terceros</td><td class="us"><span class="win">✓</span>Incluido en cada nodo</td></tr>
+          <tr><td>Potencia de minado y trayectoria</td><td class="them"><span class="win">✓</span>La red más segura del mundo, desde 2009</td><td class="us">Red nueva: su seguridad crece con cada minero que se une</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Somos transparentes: el código es mejor en velocidad y diseño, pero la seguridad de una red de prueba de trabajo depende de cuánta gente mina. Por eso cada nodo y cada minero cuentan.</p>
+  </div>
+</section>
+
+<section id="wallet">
+  <div class="wrap wp">
+    <div>
+      <p class="eyebrow">WillkaWallet</p>
+      <h2>Tu dinero andino, en el bolsillo</h2>
+      <p class="lead">La wallet oficial de WillkaCoin. Se abre desde el navegador de tu celular y se instala como una app, sin tiendas ni descargas.</p>
+      <ul>
+        <li><b>⚡</b><div>Paga con un QR<span>Escanea el código de cobro y confirma. El monto y el concepto se llenan solos.</span></div></li>
+        <li><b>🔐</b><div>Tus llaves, solo tuyas<span>Se crean y se guardan cifradas en tu teléfono. Ni nosotros podemos verlas.</span></div></li>
+        <li><b>🧾</b><div>Cobra como un negocio<span>Genera un QR con el monto y el concepto; tu cliente solo tiene que escanearlo.</span></div></li>
+        <li><b>✅</b><div>Sabes cuándo es definitivo<span>Cada pago muestra su estado: pendiente, confirmado y final.</span></div></li>
+      </ul>
+      <a class="btn primary" href="/wallet">Abrir WillkaWallet</a>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="mini-top"><span>Willka<span style="color:var(--gold)">Wallet</span></span><i>● Red principal</i></div>
+        <div class="mini-card"><small>Saldo disponible</small><b>1.250,5 WKA</b><code>WKA4967a7…841796</code></div>
+        <div class="mini-actions"><span data-i="↑">Enviar</span><span data-i="↓">Recibir</span><span data-i="⌗">Escanear</span></div>
+        <div class="mini-tx"><div>Café en Huaraz<small>Para WKA8c1…09fa · 2 conf.</small></div><b>−2,5</b></div>
+        <div class="mini-tx"><div>Pago de cliente<small>De WKA51e…b07d · Final ✓</small></div><b>+40</b></div>
+        <div class="mini-tx"><div>Recompensa de minado<small>Final ✓</small></div><b>+1</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tocapus">
+  <div class="wrap">
+    <p class="eyebrow">Edición limitada · Tocapus Génesis</p>
+    <h2>Solo existirán 1.111. Nunca más.</h2>
+    <p class="lead">Los tocapus eran los símbolos tejidos en los unkus de la nobleza inca: cada uno, único. Los Tocapus Génesis son su versión digital: coleccionables nativos de la blockchain de WillkaCoin, con arte generado a partir de la propia cadena. No dependen de ningún servidor: mientras exista la red, existe tu pieza.</p>
+    <div class="tgal" id="tgal" aria-label="Vista previa de Tocapus"></div>
+    <div class="tgrid">
+      <div class="tcol"><b>#0 · Inti</b><span>Pieza única. Para quien minó el bloque 1 de la red principal.</span></div>
+      <div class="tcol"><b>#1–#110 · Oro</b><span>Una por cada 100 bloques de la era de lanzamiento, para quien los minó.</span></div>
+      <div class="tcol"><b>#111–#1.110 · Guardianes</b><span>Para las primeras 1.000 direcciones que los reclamen desde el bloque 11.001. Uno por dirección y máximo 3 por bloque: nadie puede llevárselos todos de golpe.</span></div>
+    </div>
+    <div class="tgrid" style="margin-top:12px">
+      <div class="tcol"><b>Los primeros pagan menos</b><span>Reclamar quema WKA para siempre: 1 WKA los primeros 250, luego 2, 3 y 4 WKA. Cuanto antes, más barato.</span></div>
+      <div class="tcol"><b>La revelación</b><span>Al reclamar recibes una carta misteriosa. Unos 10 minutos después la blockchain revela su arte: ¿Común, Raro, Épico… o Legendario?</span></div>
+      <div class="tcol"><b>Imposible de amañar</b><span>La rareza la decide el hash de un bloque futuro: ni tú, ni el minero, ni nosotros podemos elegirla.</span></div>
+    </div>
+    <div class="tablewrap" style="margin-top:22px"><table>
+      <thead><tr><th>Rareza</th><th>Cantidad</th><th>Cómo se obtiene</th></tr></thead>
+      <tbody>
+        <tr><td>Única</td><td>1</td><td>#0 Inti, bloque 1</td></tr>
+        <tr><td>Oro</td><td>110</td><td>Minando en la era de lanzamiento</td></tr>
+        <tr><td>Legendario</td><td>≈ 1,2 % de los Guardianes</td><td>Se revela 10 bloques después de reclamar</td></tr>
+        <tr><td>Épico</td><td>≈ 4,7 %</td><td>Se revela 10 bloques después de reclamar</td></tr>
+        <tr><td>Raro</td><td>≈ 17,6 %</td><td>Se revela 10 bloques después de reclamar</td></tr>
+        <tr><td>Común</td><td>≈ 76,5 %</td><td>Cuatro paletas andinas distintas</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Las piezas se pueden regalar o vender de wallet a wallet. Su rareza y su arte quedan grabados para siempre en la cadena.</p>
+    <p style="margin-top:18px"><a class="btn primary" href="/wallet">Abrir mi wallet</a></p>
+  </div>
+</section>
+
+<section id="comercios">
+  <div class="wrap">
+    <p class="eyebrow">Para comercios</p>
+    <h2>Cobra en segundos, sin intermediarios</h2>
+    <p class="lead">Una bodega en Huaraz, un hostal en Cusco o una tienda online: cualquier negocio puede aceptar WKA con un celular.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">📲</div><h3>Cobro con QR</h3><p>Generas un código con el monto y el concepto. Tu cliente lo escanea y paga. Sin datáfono ni contratos.</p></div>
+      <div class="card"><div class="ico">💸</div><h3>Comisión mínima</h3><p>0,00001 WKA por pago, sin importar el monto. Ni porcentajes ni costos de afiliación.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Sin contracargos</h3><p>Un pago final es definitivo: nadie puede revertirlo después. Tu venta está asegurada en ~1 h 40 min.</p></div>
+      <div class="card"><div class="ico">🧾</div><h3>Factura en cada pago</h3><p>Cada cobro lleva una nota firmada, por ejemplo "Factura 001-123". Tu contabilidad queda en la cadena.</p></div>
+      <div class="card"><div class="ico">🌎</div><h3>Clientes de todo el mundo</h3><p>Un turista paga igual que un vecino: sin cambio de moneda ni bancos de por medio.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Abierto 24/7</h3><p>La red no cierra fines de semana ni feriados. El dinero llega a tu wallet al instante.</p></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn primary" href="/wallet">Empezar a cobrar con WKA</a></p>
+  </div>
+</section>
+
+<section id="seguridad">
+  <div class="wrap">
+    <p class="eyebrow">Seguridad</p>
+    <h2>Confianza que puedes verificar</h2>
+    <p class="lead">En WillkaCoin no tienes que creerle a nadie: cada regla está en el código y cada movimiento, en la cadena pública.</p>
+    <div class="sec-grid">
+      <div class="sec"><b>Criptografía de Bitcoin</b><span>Firmas secp256k1 y prueba de trabajo SHA-256: los mismos estándares que protegen a Bitcoin.</span></div>
+      <div class="sec"><b>Sin custodia</b><span>Tus llaves se crean y se cifran en tu dispositivo. Nadie puede congelar, mover ni confiscar tus WKA.</span></div>
+      <div class="sec"><b>Finalidad a 100 bloques</b><span>Un pago con 100 confirmaciones (~1 h 40 min) es irreversible, incluso frente a un ataque del 51 %.</span></div>
+      <div class="sec"><b>Emisión fija en el código</b><span>21 millones exactos. Ningún nodo acepta un bloque que cree una sola moneda de más.</span></div>
+      <div class="sec"><b>Probado de punta a punta</b><span>40 pruebas automáticas cubren cada regla: firmas, saldos, ataques, sincronización y la wallet.</span></div>
+      <div class="sec"><b>Todo es auditable</b><span>Código abierto, documento técnico público y un explorador donde cualquiera revisa cada bloque.</span></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn ghost" href="/whitepaper">Leer el documento técnico</a> <a class="btn ghost" href="/descargas/willkacoin-1.0.0.zip" download>Descargar el código</a></p>
+  </div>
+</section>
+
+<section id="empezar">
+  <div class="wrap">
+    <p class="eyebrow">Empezar</p>
+    <h2>Elige cómo empezar</h2>
+    <div class="paths">
+      <div class="path main"><span class="badge">Recomendado · 1 minuto</span><h3>Usar WillkaWallet</h3><p>Para enviar, recibir y guardar WKA desde tu celular o computadora.</p>
+        <ol><li>Abre <b>willkacoin.com/wallet</b></li><li>Toca "Crear mi wallet" y guarda tu clave secreta</li><li>Comparte tu QR para recibir WKA</li></ol>
+        <a class="btn primary" href="/wallet">Crear mi wallet</a></div>
+      <div class="path"><span class="badge">Avanzado · 5 minutos</span><h3>Minar con tu computadora</h3><p>Para ganar WKA nuevos ayudando a proteger la red con tu procesador.</p>
+        <ol><li>Instala Node.js</li><li>Descarga WillkaCoin</li><li>Ejecuta un nodo con minado</li></ol>
+        <a class="btn ghost" href="#minar">Ver los pasos</a></div>
+    </div>
+    <h3 class="sub-h" id="minar">Minar con tu computadora</h3>
+    <div class="steps">
+      <div class="step"><div><h3>Instala Node.js</h3><p>Descárgalo gratis desde <a href="https://nodejs.org" rel="noopener">nodejs.org</a> (versión 20 o superior). Es lo único que necesitas.</p></div></div>
+      <div class="step"><div><h3>Descarga WillkaCoin</h3><p>Descomprime el archivo y abre una terminal dentro de la carpeta.</p><p><a class="btn ghost" href="/descargas/willkacoin-1.0.0.zip" download>⬇ Descargar WillkaCoin 1.0.0</a></p></div></div>
+      <div class="step"><div><h3>Crea tu wallet</h3><p>Elige una contraseña de al menos 8 caracteres y guárdala bien. ¿Ya tienes WillkaWallet? Impórtala con <code>wallet importar</code> y mina directo a ella.</p><div class="code">node willka.js wallet crear mi-wallet<button class="copy">Copiar</button></div></div></div>
+      <div class="step"><div><h3>Mina tus primeros WKA</h3><p>Conéctate a la red y empieza a minar con todos los núcleos de tu procesador.</p><div class="code">node willka.js nodo --peers https://node.willkacoin.com --minar mi-wallet<button class="copy">Copiar</button></div></div></div>
+      <div class="step"><div><h3>Envía tu primer pago</h3><p>Con nota incluida, si quieres.</p><div class="code">node willka.js enviar mi-wallet WKA… 5 --nota "Mi primer pago" --nodo http://127.0.0.1:3001<button class="copy">Copiar</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="emision">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Emisión</p>
+      <h2>Escasa por diseño</h2>
+      <p class="lead">Sin preventa ni monedas ocultas: cada WKA nace minando, con reglas públicas desde el primer bloque.</p>
+      <p class="lead"><strong>Era de lanzamiento:</strong> los primeros 11.000 bloques (~30 horas) pagan 100 WKA cada uno, en total 1,1 millones. Como en los primeros días de Bitcoin, quien apuesta desde el inicio recibe más.</p>
+      <p class="lead"><strong>Era Andina (desde el bloque 11.044):</strong> un bloque por minuto que paga 5 WKA, y la recompensa se reduce a la mitad cada 1.990.000 bloques (~3,8 años), como en Bitcoin. La dificultad sube sola con cada minero que se une: <strong>quien llega primero mina más fácil.</strong> Así hasta completar exactamente 21 millones.</p>
+    </div>
+    <figure class="chart">
+      <svg viewBox="0 0 420 250" role="img" aria-label="WKA en circulación: 1,1 millones el primer día, 53 % al año 3,8, 76 % al año 7,6 y 97 % al año 19">
+        <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c14e" stop-opacity=".45"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></linearGradient></defs>
+        <g class="grid"><line x1="56" y1="20" x2="410" y2="20"/><line x1="56" y1="69" x2="410" y2="69"/><line x1="56" y1="117" x2="410" y2="117"/><line x1="56" y1="166" x2="410" y2="166"/><line x1="56" y1="215" x2="410" y2="215"/></g>
+        <g class="axis" text-anchor="end"><text x="50" y="24">21 M</text><text x="50" y="73">15,75 M</text><text x="50" y="121">10,5 M</text><text x="50" y="170">5,25 M</text><text x="50" y="219">0</text></g>
+        <g class="axis" text-anchor="middle"><text x="58" y="238">Año 0</text><text x="144" y="238">5</text><text x="233" y="238">10</text><text x="321" y="238">15</text><text x="404" y="238">20</text></g>
+        <path d="M56 215 L56.5 204.8 L123.1 112.4 L190 66.2 L257.1 43.1 L324.2 31.5 L391.1 25.8 L410 24.9 L410 215 Z" fill="url(#area)"/>
+        <path d="M56 215 L56.5 204.8 L123.1 112.4 L190 66.2 L257.1 43.1 L324.2 31.5 L391.1 25.8 L410 24.9" class="curve" pathLength="1" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-linejoin="round"/>
+        <g fill="#f2c14e"><circle cx="56.5" cy="204.8" r="4"/><circle cx="123.1" cy="112.4" r="4"/><circle cx="190" cy="66.2" r="4"/><circle cx="391.1" cy="25.8" r="4"/></g>
+        <text class="lbl" x="66" y="200">1,1 M · día 1</text><text class="lbl" x="130" y="130">53 % · año 3,8</text><text class="lbl" x="197" y="83">76 % · año 7,6</text><text class="lbl" x="400" y="47" text-anchor="end">97 % · año 19</text>
+      </svg>
+      <figcaption>WKA en circulación con el tiempo (1 bloque por minuto desde la Era Andina). Total: 21.000.000.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="vitrina">
+  <div class="wrap">
+    <p class="eyebrow">Tocapus Génesis</p>
+    <h2>1.111 piezas. Ninguna igual.</h2>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="mtrack" id="mq1"></div></div>
+  <div class="marquee rev" aria-hidden="true"><div class="mtrack" id="mq2"></div></div>
+  <div class="wrap">
+    <div class="vgrid">
+      <div class="vcard"><b data-count="21000000">21.000.000</b><span>WKA. Ni uno más, nunca.</span></div>
+      <div class="vcard"><b data-count="1990000">1.990.000</b><span>bloques entre halvings (~3,8 años). Cada era paga la mitad.</span></div>
+      <div class="vcard"><b data-count="1111">1.111</b><span>Tocapus Génesis. Edición única y cerrada.</span></div>
+      <div class="vcard"><b data-count="0">0</b><span>monedas de preventa. Todas nacen minando.</span></div>
+    </div>
+    <div class="finale">
+      <div class="orb"><img src="/img/willkacoin-logo-512.png?v=7" width="512" height="512" alt="" loading="lazy"></div>
+      <div>
+        <h2>El oro digital de los Andes ya está en camino</h2>
+        <p>Crea tu wallet hoy: es gratis, tus llaves son solo tuyas y estarás listo para recibir WKA y reclamar tu Tocapu Guardián.</p>
+        <div class="cta">
+          <a class="btn primary" href="/wallet">Crear mi wallet</a>
+          <a class="btn ghost" href="#minar">Empezar a minar</a>
+          <a class="btn ghost" href="/whitepaper">Documento técnico</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2>Lo que todos preguntan</h2>
+    <details><summary>¿Qué significa "Willka"?</summary><p>En quechua, <em>willka</em> significa "sagrado". Lo sagrado se cuida y se comparte; no se imprime a voluntad. Por eso WillkaCoin tiene un límite fijo de 21 millones.</p></details>
+    <details><summary>¿Quién controla WillkaCoin?</summary><p>Nadie en particular. Cada nodo verifica todas las reglas por su cuenta: firmas, saldos, emisión y prueba de trabajo. Un bloque que rompa una sola regla es rechazado por toda la red.</p></details>
+    <details><summary>¿Cómo consigo WKA?</summary><p>Minando con tu computadora o recibiendo un pago de otra persona. No hay preventa ni venta oficial de monedas.</p></details>
+    <details><summary>¿Hubo preminado o monedas reservadas?</summary><p>No. El bloque génesis no contiene ninguna moneda y no hay reservas para nadie. Durante la era de lanzamiento (los primeros 11.000 bloques), cada bloque paga 100 WKA a quien lo mine, sea quien sea. Todo es verificable en el explorador.</p></details>
+    <details><summary>¿Puedo invertir en WillkaCoin?</summary><p>WKA es un activo digital escaso, como Bitcoin: su suministro es fijo y nadie puede imprimir más. Su precio, si llega a tenerlo, lo fijarán libremente quienes compren y vendan; nosotros no vendemos monedas ni prometemos precios ni ganancias. Como cualquier activo, su valor puede subir o bajar. Nunca pongas dinero que no puedas permitirte perder.</p></details>
+    <details><summary>¿WillkaWallet es segura?</summary><p>Tus claves se crean en tu dispositivo y se guardan cifradas con tu contraseña (AES-256). Nunca se envían a ningún servidor: al nodo solo llegan pagos ya firmados. Por eso nadie, ni siquiera el equipo de WillkaCoin, puede mover tus fondos ni recuperar tu clave.</p></details>
+    <details><summary>¿Qué son los Tocapus Génesis?</summary><p>Coleccionables de edición limitada que forman parte de las reglas de WillkaCoin: solo existirán 1.111. El #0 y las 110 piezas de Oro se obtienen minando en el lanzamiento; los 1.000 Guardianes, reclamándolos desde la wallet (la quema empieza en 1 WKA y sube por tramos; su arte se revela unos 10 minutos después). Cada pieza tiene un arte único generado a partir de la blockchain y se puede regalar o vender. Como cualquier coleccionable, su valor lo decide quien quiera tenerlo.</p></details>
+    <details><summary>¿Qué pasa si pierdo mi contraseña?</summary><p>No se puede recuperar: tu wallet está cifrada solo con ella. Guarda una copia del archivo de la wallet y la contraseña en lugares distintos y seguros.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><a class="brand" href="#"><img src="/img/willkacoin-icon-192.png?v=7" alt="">WillkaCoin</a><span>· Hecho con orgullo en los Andes del Perú 🇵🇪</span></div>
+    <p>WillkaCoin (WKA) es software experimental de código abierto. Nada en este sitio es asesoría financiera ni una oferta de inversión. Las criptomonedas pueden perder todo su valor.</p>
+    <div class="row"><a href="/wallet">WillkaWallet</a><a href="/whitepaper">Documento técnico</a><a href="/descargas/willkacoin-1.0.0.zip" download>Descargar 1.0.0</a><a href="#empezar">Empezar</a></div>
+    <p>© 2026 WillkaCoin</p>
+  </div>
+</footer>
+
+<script>
+  // Botones "Copiar"
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.parentElement.firstChild.textContent.trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = '¡Copiado!'; } catch { b.textContent = 'Selecciona y copia'; }
+    setTimeout(() => (b.textContent = 'Copiar'), 1600);
+  }));
+
+  // Estado de la red en vivo, leído del nodo público
+  const NODE = 'https://node.willkacoin.com';
+  const fmt = (n, d = 0) => Number(n).toLocaleString('es-PE', { maximumFractionDigits: d });
+  async function live() {
+    try {
+      const r = await fetch(NODE + '/info', { signal: AbortSignal.timeout(6000) });
+      const i = await r.json();
+      document.getElementById('l-height').textContent = fmt(i.height);
+      document.getElementById('l-supply').textContent = fmt(i.supply / 1e8);
+      document.getElementById('l-diff').textContent = fmt(i.nextDifficulty, 2);
+      document.getElementById('l-peers').textContent = fmt((i.peers ?? 0) + 1);
+      if (i.nextHalvingAt) {
+        const every = 1990000, left = i.nextHalvingAt - (i.height + 1);
+        const days = left * (i.blockTimeSec || 60) / 86400;
+        document.getElementById('h-left').textContent = fmt(left);
+        document.getElementById('h-eta').textContent = days > 60 ? `~${fmt(days / 30.44, 1)} meses` : `~${fmt(days, 1)} días`;
+        document.getElementById('h-now').textContent = fmt(i.nextReward / 1e8, 4);
+        document.getElementById('h-next').textContent = fmt(i.nextReward / 2e8, 4);
+        document.getElementById('h-bar').style.width = Math.max(0.5, 100 * (every - left) / every) + '%';
+        document.getElementById('halving').hidden = false;
+      }
+      document.getElementById('l-dot').classList.add('on');
+      document.getElementById('explorer-link').hidden = false;
+      document.getElementById('l-status').textContent = `Red ${i.network} en línea · último bloque ${i.latestHash.slice(0, 12)}…`;
+    } catch {
+      document.getElementById('explorer-link').hidden = true; // se muestra cuando la red esté en línea
+      document.getElementById('l-dot').classList.remove('on');
+      document.getElementById('l-status').textContent = 'La red pública se lanza muy pronto. ¡Prepárate creando tu wallet!';
+    }
+  }
+  live();
+  setInterval(live, 15000);
+</script>
+<script type="module">
+  import { tocapuSVG, tocapuTraits } from '/wallet/tocapu-art.js?v=8';
+  const demo = [
+    [0, 'f2a91c' + '7e'.repeat(29)],
+    [42, '5c' + '3d81e9b4'.repeat(7) + 'a1f0c2'],
+    [312, '01' + '9fc3a8e1'.repeat(7) + '77b2d4'],
+    [587, '0a' + '41d7e2c9'.repeat(7) + '5e6a18'],
+    [804, '20' + 'b3e17a54'.repeat(7) + '9d0c63'],
+    [1077, '90' + '6ae2d14f'.repeat(7) + '3b81e5'],
+  ];
+  document.getElementById('tgal').innerHTML = demo.map(([id, seed]) => {
+    const t = tocapuTraits(id, seed);
+    return `<figure class="tpiece ${t.tier.toLowerCase()}">${tocapuSVG(id, seed, { size: 200 })}<figcaption><b>#${id}</b> · ${t.tier}<span>Vista previa</span></figcaption></figure>`;
+  }).join('');
+
+  // Vitrina: dos bandas infinitas de Tocapus de muestra (semillas aleatorias, solo vista previa)
+  const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+  const band = (ids) => {
+    const items = ids.map((id) => {
+      const seed = id === 0 ? demo[0][1] : rnd();
+      const t = tocapuTraits(id, seed);
+      return `<figure class="${t.tier.toLowerCase()}">${tocapuSVG(id, seed, { size: 132 })}<figcaption>#${id} · ${t.tier}</figcaption></figure>`;
+    }).join('');
+    return items + items; // duplicado para que el bucle no tenga cortes
+  };
+  const pick = (n, from, to) => Array.from({ length: n }, () => from + Math.floor(Math.random() * (to - from + 1)));
+  document.getElementById('mq1').innerHTML = band([0, ...pick(11, 1, 110)]);
+  document.getElementById('mq2').innerHTML = band(pick(12, 111, 1110));
+  document.getElementById('mq0').innerHTML = band([0, ...pick(7, 1, 110), ...pick(10, 111, 1110)].sort(() => Math.random() - .5));
+
+  // Aparición escalonada al hacer scroll
+  document.documentElement.classList.add('anim');
+  const groups = '.grid3, .quipu, .timeline, .live, .sec-grid, .tgal, .tgrid, .paths, .steps, .vgrid';
+  document.querySelectorAll('section .wrap > *, section .split > div > *').forEach((el) => { if (!el.matches(groups)) el.classList.add('reveal'); });
+  document.querySelectorAll(groups).forEach((g) => [...g.children].forEach((c, i) => { c.classList.add('reveal'); c.style.setProperty('--i', i % 6); }));
+  document.querySelectorAll('details').forEach((d, i) => d.style.setProperty('--i', i % 4));
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal, .timeline, .chart').forEach((el) => seen.observe(el));
+
+  // Foco de luz que sigue al mouse en las tarjetas
+  document.addEventListener('pointermove', (e) => {
+    const c = e.target.closest?.('.card, .qcard, .tcol, .path, .step, .sec, .live .fact');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  // Barra de progreso de lectura
+  const bar = document.getElementById('progress');
+  const prog = () => bar.style.setProperty('--p', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
+  addEventListener('scroll', prog, { passive: true }); prog();
+
+  // Cifras que se cuentan solas al aparecer en pantalla
+  const nf = { format: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') };
+  const counters = document.querySelectorAll('[data-count]');
+  const run = (el) => {
+    const end = Number(el.dataset.count), suf = el.dataset.suffix || '', pre = el.dataset.prefix || '';
+    if (!end || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t0 = performance.now(), dur = 1600;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + nf.format(Math.round(end * e)) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .6 });
+  counters.forEach((c) => io.observe(c));
+
+  // Chispas doradas que suben por la portada
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const n = innerWidth < 700 ? 14 : 28;
+    document.getElementById('sparks').innerHTML = Array.from({ length: n }, () => {
+      const sz = (2 + Math.random() * 3).toFixed(1);
+      return `<span style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz}px;height:${sz}px;--dx:${Math.round(Math.random() * 80 - 40)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s"></span>`;
+    }).join('');
+  }
+</script>
+</body>
+</html>

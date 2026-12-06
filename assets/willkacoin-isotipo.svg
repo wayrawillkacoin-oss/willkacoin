@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="WillkaCoin">
+  <!-- Isotipo oficial de WillkaCoin: "W tocapu" (W tejida como los tocapus de los textiles incas).
+       Colores: oro #E9B23B sobre bronce oscuro #1E1609. Archivo maestro en vector. -->
+  <circle cx="50" cy="50" r="48" fill="#1E1609"/>
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#E9B23B" stroke-width="3.5"/>
+  <g fill="#E9B23B">
+    <rect x="20.5" y="29.1" width="7.4" height="7.4" rx="1"/>
+    <rect x="46.3" y="29.1" width="7.4" height="7.4" rx="1"/>
+    <rect x="72.1" y="29.1" width="7.4" height="7.4" rx="1"/>
+    <rect x="20.5" y="37.7" width="7.4" height="7.4" rx="1"/>
+    <rect x="46.3" y="37.7" width="7.4" height="7.4" rx="1"/>
+    <rect x="72.1" y="37.7" width="7.4" height="7.4" rx="1"/>
+    <rect x="20.5" y="46.3" width="7.4" height="7.4" rx="1"/>
+    <rect x="37.7" y="46.3" width="7.4" height="7.4" rx="1"/>
+    <rect x="54.9" y="46.3" width="7.4" height="7.4" rx="1"/>
+    <rect x="72.1" y="46.3" width="7.4" height="7.4" rx="1"/>
+    <rect x="20.5" y="54.9" width="7.4" height="7.4" rx="1"/>
+    <rect x="29.1" y="54.9" width="7.4" height="7.4" rx="1"/>
+    <rect x="63.5" y="54.9" width="7.4" height="7.4" rx="1"/>
+    <rect x="72.1" y="54.9" width="7.4" height="7.4" rx="1"/>
+    <rect x="29.1" y="63.5" width="7.4" height="7.4" rx="1"/>
+    <rect x="63.5" y="63.5" width="7.4" height="7.4" rx="1"/>
+  </g>
+</svg>

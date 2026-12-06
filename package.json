@@ -1,0 +1,17 @@
+{
+  "name": "willkacoin",
+  "version": "1.0.0",
+  "description": "WillkaCoin (WKA): criptomoneda con blockchain propia, prueba de trabajo SHA-256 y wallets secp256k1 cifradas",
+  "main": "src/blockchain.js",
+  "bin": {
+    "willka": "willka.js"
+  },
+  "scripts": {
+    "start": "node willka.js nodo",
+    "test": "node --test \"test/**/*.test.js\" \"test/**/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

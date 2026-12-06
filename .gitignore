@@ -1,0 +1,13 @@
+# Claves privadas: NUNCA subirlas a git
+wallets/
+
+# Datos locales de la cadena
+data/
+
+node_modules/
+
+# Archivos locales
+*.log
+.env
+*.pem
+willka_vps*
