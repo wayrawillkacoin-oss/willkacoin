@@ -8,7 +8,7 @@ const PALETTES = {
   oro:      { name: 'Oro del Inca',     bg: '#231706', a: '#e9b23b', b: '#9c6d1c', line: '#e9b23b', plate: '#160f04', motif: '#ffe08a' },
   sangre:   { name: 'Sangre de Inca',   bg: '#2a0b0b', a: '#d4372c', b: '#f2c14e', line: '#f2c14e', plate: '#170505', motif: '#f2c14e' },
   lapis:    { name: 'Lapislázuli',      bg: '#0b1a2a', a: '#2a7fb8', b: '#3fc1c9', line: '#3fc1c9', plate: '#071220', motif: '#e9f6ff' },
-  tierra:   { name: 'Tierra de Huaraz', bg: '#2a1a10', a: '#b5651d', b: '#e0a96d', line: '#e0a96d', plate: '#1b110a', motif: '#f3d9b1' },
+  tierra:   { name: 'Tierra de Recuay', bg: '#2a1a10', a: '#b5651d', b: '#e0a96d', line: '#e0a96d', plate: '#1b110a', motif: '#f3d9b1' },
   quinua:   { name: 'Quinua',           bg: '#1f1a12', a: '#c9a227', b: '#8a9a5b', line: '#c9a227', plate: '#14110b', motif: '#f1e3b0' },
   titicaca: { name: 'Lago Titicaca',    bg: '#0f1f22', a: '#2e8b8b', b: '#a7d7c5', line: '#a7d7c5', plate: '#0a1517', motif: '#e3f4ee' },
   muna:     { name: 'Muña',             bg: '#14201a', a: '#4f9a63', b: '#c8e6b0', line: '#c8e6b0', plate: '#0d1611', motif: '#eaf6e2' },

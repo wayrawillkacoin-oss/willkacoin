@@ -65,8 +65,8 @@ test('wallet web: bóveda cifrada, montos y QR de cobro', async () => {
   assert.strictEqual(core.toUnits('1.00000001'), 100_000_001);
   assert.throws(() => core.toUnits('1.123456789'));
   const addr = Wallet.create().address;
-  const uri = core.paymentUri(addr, '2.5', 'Café en Huaraz');
-  assert.deepStrictEqual(core.parsePaymentUri(uri), { address: addr, amount: '2.5', memo: 'Café en Huaraz' });
+  const uri = core.paymentUri(addr, '2.5', 'Café en Puno');
+  assert.deepStrictEqual(core.parsePaymentUri(uri), { address: addr, amount: '2.5', memo: 'Café en Puno' });
   assert.deepStrictEqual(core.parsePaymentUri(addr), { address: addr, amount: '', memo: '' });
   assert.strictEqual(core.parsePaymentUri('hola'), null);
 });
