@@ -164,7 +164,9 @@ function renderCollection() {
   const tc = state.info?.tocapus;
   const open = tc && state.info.height + 1 >= tc.claimOpensAt && tc.guardiansLeft > 0;
   const canPay = acc && acc.available >= (tc?.claimBurn ?? 0) + state.fee;
-  $('claim-box').hidden = !(open && acc && !acc.claimedTocapu);
+  // Un reclamo ya enviado (aún sin bloque) también cuenta: no se ofrece reclamar otra vez
+  const claimPending = acc && (acc.transactions || []).some((t) => t.type === 'claim' && t.from === acc.address && t.block === null);
+  $('claim-box').hidden = !(open && acc && !acc.claimedTocapu && !claimPending);
   if (!$('claim-box').hidden) {
     $('claim-text').textContent = canPay
       ? `Quedan ${tc.guardiansLeft} de ${(tc.total - 1 - minerPieces()).toLocaleString('es-PE')}. Reclamarlo quema ${core.formatWKA(tc.claimBurn)} WKA.`
