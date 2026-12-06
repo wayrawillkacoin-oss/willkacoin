@@ -8,6 +8,7 @@
   <a href="https://willkacoin.com"><img alt="Web" src="https://img.shields.io/badge/web-willkacoin.com-E9B23B?style=for-the-badge"></a>
   <a href="https://willkacoin.com/wallet"><img alt="Wallet" src="https://img.shields.io/badge/wallet-abrir-1E1609?style=for-the-badge"></a>
   <a href="https://node.willkacoin.com"><img alt="Explorador" src="https://img.shields.io/badge/red-en%20vivo-2ea44f?style=for-the-badge"></a>
+  <a href="https://t.me/willkacoin_oficial"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-willkacoin__oficial-26A5E4?style=for-the-badge"></a>
   <a href="https://x.com/WayraWillkaCoin"><img alt="X" src="https://img.shields.io/badge/X-@WayraWillkaCoin-000000?style=for-the-badge"></a>
 </p>
 <p align="center">
