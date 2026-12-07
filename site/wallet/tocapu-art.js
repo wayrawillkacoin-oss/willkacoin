@@ -141,6 +141,11 @@ export function tocapuSVG(rawId, seedHex, { size = 240, minerPieces = 110 } = {}
   if (id === 0) return genesisSVG(seedHex, size, t);
   const P = PALETTES[t._p];
   const s = seedBytes(seedHex, id);
+  // Nivel visual: Común 0 · Raro 1 · Épico 2 · Legendario 3 · Oro 3 (con brillo propio). #0 tiene su propio diseño.
+  const lvl = { Común: 0, Raro: 1, Épico: 2, Legendario: 3, Oro: 3 }[t.tier] ?? 0;
+  const isOro = t.tier === 'Oro';
+  const u = `t${id}`; // prefijo único para los degradados de esta pieza
+  const cellFill = lvl >= 1 ? `url(#${u}c)` : null;
   let cells = '';
   const x0 = 14, step = 9, cell = 7.4;
   for (let r = 0; r < 8; r++) {
@@ -148,17 +153,45 @@ export function tocapuSVG(rawId, seedHex, { size = 240, minerPieces = 110 } = {}
     for (let c = 0; c < 4; c++) {
       const inCenter = (r === 3 || r === 4) && (c === 3);
       if (inCenter || !((byte >> c) & 1)) continue;
-      const color = (tint >> c) & 1 ? P.b : P.a;
-      for (const cc of [c, 7 - c]) cells += `<rect x="${x0 + cc * step}" y="${x0 + r * step}" width="${cell}" height="${cell}" rx="1.2" fill="${color}"/>`;
+      const alt = (tint >> c) & 1;
+      const color = isOro ? (alt ? `url(#${u}c)` : P.line) : alt ? P.b : cellFill || P.a;
+      for (const cc of [c, 7 - c]) cells += `<rect x="${x0 + cc * step}" y="${x0 + r * step}" width="${cell}" height="${cell}" rx="1.4" fill="${color}"/>`;
     }
   }
-  const special = id === 0 ? `<circle cx="50" cy="50" r="46" fill="none" stroke="${P.b}" stroke-width=".8" stroke-dasharray="2 2"/>` : '';
+  const corner = (cx, cy) =>
+    `<g fill="url(#${u}f)"><rect x="${cx - 1}" y="${cy - 3}" width="2" height="6"/><rect x="${cx - 3}" y="${cy - 1}" width="6" height="2"/><rect x="${cx - 2}" y="${cy - 2}" width="4" height="4"/></g>`;
+  const defs =
+    `<defs>` +
+    `<radialGradient id="${u}bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="${P.plate}"/><stop offset=".25" stop-color="${P.bg}"/><stop offset="1" stop-color="#050302"/></radialGradient>` +
+    `<linearGradient id="${u}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.motif}"/><stop offset=".5" stop-color="${P.line}"/><stop offset="1" stop-color="${P.a}"/></linearGradient>` +
+    `<linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.motif}"/><stop offset="1" stop-color="${P.a}"/></linearGradient>` +
+    `<radialGradient id="${u}p" cx="45%" cy="38%" r="75%"><stop offset="0" stop-color="${P.bg}"/><stop offset="1" stop-color="${P.plate}"/></radialGradient>` +
+    `<radialGradient id="${u}g"><stop offset="0" stop-color="${P.motif}" stop-opacity="${lvl >= 3 ? '.7' : '.45'}"/><stop offset="1" stop-color="${P.motif}" stop-opacity="0"/></radialGradient>` +
+    (isOro ? `<linearGradient id="${u}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity="0"/><stop offset=".5" stop-color="#fff6d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient><clipPath id="${u}k"><rect width="100" height="100" rx="14"/></clipPath>` : '') +
+    `</defs>`;
+  const glow = lvl >= 1
+    ? `<circle cx="50" cy="50" r="${lvl >= 3 ? 30 : 26}" fill="url(#${u}g)">${lvl >= 2 ? `<animate attributeName="opacity" values=".55;1;.55" dur="${lvl >= 3 ? 3 : 4}s" repeatCount="indefinite"/>` : ''}</circle>`
+    : '';
+  const ring = lvl >= 3
+    ? `<circle cx="50" cy="50" r="24.5" fill="none" stroke="${P.motif}" stroke-width=".5" stroke-dasharray="1 2" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="40s" repeatCount="indefinite"/></circle>`
+    : '';
+  const shine = isOro
+    ? `<g clip-path="url(#${u}k)"><rect x="-60" y="-10" width="40" height="120" fill="url(#${u}s)" transform="rotate(20 50 50)"><animate attributeName="x" values="-60;130;130" keyTimes="0;.45;1" dur="5s" repeatCount="indefinite"/></rect></g>`
+    : '';
+  const inner = lvl >= 2 ? `<rect x="10.5" y="10.5" width="79" height="79" rx="7.5" fill="none" stroke="${P.line}" stroke-width=".45" stroke-dasharray="1.4 1.4" opacity=".6"/>` : '';
+  const corners = lvl >= 3 ? corner(10.8, 10.8) + corner(89.2, 10.8) + corner(10.8, 89.2) + corner(89.2, 89.2) : '';
+  const label = lvl >= 1
+    ? `<text x="50" y="96.3" text-anchor="middle" font-family="Georgia, serif" font-size="3.1" letter-spacing=".9" fill="${P.motif}" opacity=".75">${t.tier.toUpperCase()} · #${id}</text>`
+    : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${t.name}, ${t.tier}">` +
-    `<rect width="100" height="100" rx="14" fill="${P.bg}"/>` +
-    `<rect x="7" y="7" width="86" height="86" rx="10" fill="none" stroke="${P.line}" stroke-width="1.6"/>${special}` +
-    cells +
-    `<rect x="32" y="32" width="36" height="36" rx="7" fill="${P.plate}" stroke="${P.line}" stroke-width="1.2"/>` +
-    motifSVG(t._m, P.motif, P.plate) +
+    defs +
+    `<rect width="100" height="100" rx="14" fill="url(#${u}bg)"/>` +
+    `<rect x="7" y="7" width="86" height="86" rx="10" fill="none" stroke="${lvl >= 1 ? `url(#${u}f)` : P.line}" stroke-width="${lvl >= 2 ? 1.9 : 1.6}"/>` +
+    inner + corners +
+    cells + glow + ring +
+    `<rect x="32" y="32" width="36" height="36" rx="7" fill="url(#${u}p)" stroke="${lvl >= 1 ? `url(#${u}f)` : P.line}" stroke-width="1.3"/>` +
+    motifSVG(t._m, lvl >= 2 ? `url(#${u}f)` : P.motif, P.plate) +
+    shine + label +
     `</svg>`;
 }
 
