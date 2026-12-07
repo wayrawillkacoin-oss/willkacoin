@@ -40,7 +40,7 @@ export function tocapuTraits(rawId, seedHex, minerPieces = 110) {
   const s = seedBytes(seedHex, id);
   let kind, tier, palette, motif;
   if (id === 0) {
-    kind = 'Inti'; tier = 'Única'; palette = 'inti'; motif = 'inti';
+    kind = 'Inti Génesis'; tier = 'Única'; palette = 'inti'; motif = 'inti';
   } else if (id <= minerPieces) {
     kind = 'Oro'; tier = 'Oro'; palette = 'oro'; motif = MOTIFS[s[1] % 4];
   } else {
@@ -78,11 +78,67 @@ function motifSVG(m, c, plate) {
     `<rect x="47.3" y="46.6" width="5.4" height="1.4" rx=".7" fill="${plate}"/>`;
 }
 
+// Tocapu #0 "Inti Génesis": pieza única con diseño propio, oro con degradados y movimiento.
+// Los bloques del anillo siguen saliendo de la semilla (hash del bloque 1).
+function genesisSVG(seedHex, size, t) {
+  const s = seedBytes(seedHex, 0);
+  const f = (n) => n.toFixed(2);
+  const polar = (r, a) => [50 + Math.cos(a) * r, 50 + Math.sin(a) * r];
+  // Rayos del Inti: 16, alternando largos y cortos
+  let rays = '';
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8 - Math.PI / 2;
+    const long = i % 2 === 0;
+    const [tx, ty] = polar(long ? 27 : 21.5, a);
+    const [lx, ly] = polar(13.5, a - (long ? 0.15 : 0.11));
+    const [rx, ry] = polar(13.5, a + (long ? 0.15 : 0.11));
+    rays += `<polygon points="${f(lx)},${f(ly)} ${f(tx)},${f(ty)} ${f(rx)},${f(ry)}" fill="url(#g0gold)"${long ? '' : ' opacity=".8"'}/>`;
+  }
+  // Anillo de 24 bloques tocapu (colores según la semilla), gira despacio
+  let ring = '';
+  for (let i = 0; i < 24; i++) {
+    const a = (i * Math.PI) / 12;
+    const [x, y] = polar(36.5, a);
+    const big = (s[4 + (i % 16)] >> (i % 8)) & 1;
+    const w = big ? 4.2 : 3;
+    ring += `<rect x="${f(x - w / 2)}" y="${f(y - w / 2)}" width="${f(w)}" height="${f(w)}" rx=".6" transform="rotate(${f((a * 180) / Math.PI + 45)} ${f(x)} ${f(y)})" fill="${big ? 'url(#g0gold)' : '#ffe08a'}"${big ? '' : ' opacity=".75"'}/>`;
+  }
+  // Chakanas escalonadas en las esquinas
+  const chakana = (cx, cy) =>
+    `<g fill="url(#g0gold)"><rect x="${cx - 1.4}" y="${cy - 4.2}" width="2.8" height="8.4"/><rect x="${cx - 4.2}" y="${cy - 1.4}" width="8.4" height="2.8"/><rect x="${cx - 2.8}" y="${cy - 2.8}" width="5.6" height="5.6"/></g><rect x="${cx - 0.8}" y="${cy - 0.8}" width="1.6" height="1.6" fill="#1a0f03"/>`;
+  // Destellos que titilan
+  const spark = (x, y, r, d) =>
+    `<path d="M${x} ${y - r} L${x + r * 0.22} ${y - r * 0.22} L${x + r} ${y} L${x + r * 0.22} ${y + r * 0.22} L${x} ${y + r} L${x - r * 0.22} ${y + r * 0.22} L${x - r} ${y} L${x - r * 0.22} ${y - r * 0.22} Z" fill="#fff6d0"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="${d}s" repeatCount="indefinite"/></path>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${t.name}, ${t.tier}">` +
+    `<defs>` +
+    `<radialGradient id="g0bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#4a2f0a"/><stop offset=".55" stop-color="#1c1205"/><stop offset="1" stop-color="#080502"/></radialGradient>` +
+    `<linearGradient id="g0gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset=".35" stop-color="#ffd55a"/><stop offset=".7" stop-color="#e9a92b"/><stop offset="1" stop-color="#a8711a"/></linearGradient>` +
+    `<radialGradient id="g0glow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset=".6" stop-color="#f2c14e" stop-opacity=".18"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="g0disc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#ffd55a"/><stop offset="1" stop-color="#b57a16"/></radialGradient>` +
+    `</defs>` +
+    `<rect width="100" height="100" rx="14" fill="url(#g0bg)"/>` +
+    `<rect x="4.5" y="4.5" width="91" height="91" rx="11" fill="none" stroke="url(#g0gold)" stroke-width="2.2"/>` +
+    `<rect x="9" y="9" width="82" height="82" rx="8" fill="none" stroke="#f2c14e" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".7"/>` +
+    chakana(16, 16) + chakana(84, 16) + chakana(16, 84) + chakana(84, 84) +
+    `<circle cx="50" cy="50" r="34" fill="url(#g0glow)"><animate attributeName="r" values="31;35;31" dur="4s" repeatCount="indefinite"/></circle>` +
+    `<g>${ring}<animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="60s" repeatCount="indefinite"/></g>` +
+    `<circle cx="50" cy="50" r="31" fill="none" stroke="#ffe08a" stroke-width=".5" stroke-dasharray="1 2.2" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="40s" repeatCount="indefinite"/></circle>` +
+    `<g>${rays}<animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="90s" repeatCount="indefinite"/></g>` +
+    `<circle cx="50" cy="50" r="13.5" fill="url(#g0disc)" stroke="#fff3c2" stroke-width=".6"/>` +
+    `<circle cx="50" cy="50" r="10.6" fill="none" stroke="#7a4e0c" stroke-width=".7"/>` +
+    `<g fill="#2a1905"><rect x="48.4" y="43.2" width="3.2" height="13.6"/><rect x="43.2" y="48.4" width="13.6" height="3.2"/><rect x="45.6" y="45.6" width="8.8" height="8.8"/></g>` +
+    `<circle cx="50" cy="50" r="2.2" fill="url(#g0gold)"/>` +
+    spark(27, 24, 3.2, 0) + spark(75, 30, 2.4, 1.1) + spark(70, 76, 3, 2) + spark(25, 71, 2.2, 0.6) +
+    `<text x="50" y="93.2" text-anchor="middle" font-family="Georgia, serif" font-size="4.2" letter-spacing="1.2" fill="#ffe08a" opacity=".9">GÉNESIS · #0</text>` +
+    `</svg>`;
+}
+
 // Dibuja el Tocapu como SVG (cadena de texto). size = ancho/alto en píxeles.
 export function tocapuSVG(rawId, seedHex, { size = 240, minerPieces = 110 } = {}) {
   const id = safeId(rawId);
   size = safeId(size) || 240;
   const t = tocapuTraits(id, seedHex, minerPieces);
+  if (id === 0) return genesisSVG(seedHex, size, t);
   const P = PALETTES[t._p];
   const s = seedBytes(seedHex, id);
   let cells = '';
@@ -119,7 +175,7 @@ export function mysterySVG(rawId, { size = 240 } = {}) {
 }
 
 export const TIERS = [
-  { tier: 'Única', count: '1', note: '#0 Inti, para quien minó el bloque 1' },
+  { tier: 'Única', count: '1', note: '#0 Inti Génesis, animado, para quien minó el bloque 1' },
   { tier: 'Oro', count: '110', note: 'Un bloque de cada 100 en la era de lanzamiento' },
   { tier: 'Legendario', count: '≈ 1,2 %', note: 'De los 1.000 Guardianes' },
   { tier: 'Épico', count: '≈ 4,7 %', note: 'De los 1.000 Guardianes' },
