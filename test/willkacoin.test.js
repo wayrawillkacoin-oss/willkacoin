@@ -273,6 +273,16 @@ test('nodo: explorador, rutas nuevas y protección de minado', async () => {
     const addr = await (await fetch(base + '/address/' + miner)).json();
     assert.strictEqual(addr.balance, 50 * WKA);
     assert.strictEqual(addr.transactions.length, 1);
+    // Suministro para agregadores de precios y depósitos para exchanges
+    assert.strictEqual(await (await fetch(base + '/supply/circulating')).text(), '50');
+    assert.strictEqual(await (await fetch(base + '/supply/max')).text(), '21000000');
+    const supply = await (await fetch(base + '/supply')).json();
+    assert.strictEqual(supply.units.circulating, 50 * WKA);
+    const deps = await (await fetch(base + '/address/' + miner + '/txs?desde=0')).json();
+    assert.strictEqual(deps.transactions.length, 1);
+    assert.strictEqual(deps.transactions[0].direction, 'in');
+    assert.strictEqual(deps.next, null);
+    assert.strictEqual((await fetch(base + '/address/WKAmala/txs')).status, 400);
   } finally {
     await n.close();
   }

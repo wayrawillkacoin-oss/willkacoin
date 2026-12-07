@@ -179,6 +179,10 @@ function startNode({ port = cfg.DEFAULT_PORT, host = '127.0.0.1', publicUrl, pee
     confirmations: bc.confirmations(b.index),
   });
 
+  const toWka = (units) => (units / 1e8).toFixed(8).replace(/\.?0+$/, '');
+  const supplyNumbers = () => ({ circulating: toWka(bc.state.supply), total: toWka(bc.state.supply), max: toWka(cfg.MAX_SUPPLY) });
+  const SUPPLY_TEXT = { '/supply/circulating': 'circulating', '/supply/total': 'total', '/supply/max': 'max' };
+
   const routes = {
     'GET /info': () => ({ ...bc.info(), network: cfg.NETWORK, chainId: cfg.CHAIN_ID, peers: peerSet.size, mining: Boolean(cancelMining), tocapuMinerPieces: cfg.TOCAPU_MINER_PIECES }),
     // Cadena completa: solo para redes pequeñas; los nodos usan /hashes y /blocks/range
@@ -195,6 +199,33 @@ function startNode({ port = cfg.DEFAULT_PORT, host = '127.0.0.1', publicUrl, pee
       const from = Math.max(0, Number(q.get('desde')) || 0);
       const n = Math.min(SYNC_PAGE, Math.max(1, Number(q.get('cantidad')) || SYNC_PAGE));
       return bc.chain.slice(from, from + n);
+    },
+    // Suministro para agregadores de precios (CoinGecko, CoinMarketCap, CoinPaprika)
+    'GET /supply': () => ({
+      ticker: cfg.TICKER || 'WKA',
+      height: bc.height,
+      decimals: 8,
+      circulating: supplyNumbers().circulating,
+      total: supplyNumbers().total,
+      max: supplyNumbers().max,
+      units: { circulating: bc.state.supply, total: bc.state.supply, max: cfg.MAX_SUPPLY },
+      note: 'Montos en WKA. Las quemas de Tocapus salen de circulación. Endpoints de texto plano: /supply/circulating, /supply/total, /supply/max',
+    }),
+    // Depósitos para exchanges: transacciones de una dirección a partir de un bloque, en orden ascendente.
+    // Recorre como máximo 2.000 bloques por petición; sigue con ?desde=<siguiente>.
+    'GET /address/:address/txs': ({ address }, __, ___, q) => {
+      if (!isValidAddress(address)) throw httpError(400, 'Dirección inválida');
+      const from = Math.max(0, Number(q.get('desde')) || 0);
+      const to = Math.min(bc.chain.length, from + 2000);
+      const txs = [];
+      for (let i = from; i < to; i++) {
+        for (const tx of bc.chain[i].transactions) {
+          if (tx.from === address || tx.to === address) {
+            txs.push({ block: i, blockHash: bc.chain[i].hash, timestamp: bc.chain[i].timestamp, confirmations: bc.confirmations(i), final: bc.isFinal(i), direction: tx.to === address ? 'in' : 'out', ...tx.toJSON() });
+          }
+        }
+      }
+      return { address, from, next: to < bc.chain.length ? to : null, height: bc.height, finalityDepth: cfg.MAX_REORG_DEPTH, transactions: txs };
     },
     'GET /mempool': () => ({ mempool: bc.mempool }),
     'GET /peers': () => ({ peers: [...peerSet] }),
@@ -374,6 +405,12 @@ function startNode({ port = cfg.DEFAULT_PORT, host = '127.0.0.1', publicUrl, pee
       }
       if (req.method === 'POST') rateLimit(req);
       else rateLimit(req, RATE_LIMIT_GET_PER_MIN, 'get');
+      // Texto plano (un solo número), como lo piden los agregadores de precios
+      const supplyKey = req.method === 'GET' && SUPPLY_TEXT[pathname.replace(/\/$/, '')];
+      if (supplyKey) {
+        res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'max-age=60' });
+        return res.end(supplyNumbers()[supplyKey]);
+      }
       const found = match(req.method, pathname.replace(/\/$/, '') || '/');
       if (!found) return send(404, { error: 'Ruta no encontrada' });
       const body = req.method === 'POST' ? await readBody(req) : {};

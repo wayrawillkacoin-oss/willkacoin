@@ -140,6 +140,8 @@ node willka.js minar yo --nodo http://127.0.0.1:3001
 
 Para lanzar un nodo público con dominio y HTTPS, sigue [DESPLIEGUE.md](DESPLIEGUE.md).
 
+Exchanges, pools y agregadores de precios: guía de integración en [EXCHANGES.md](EXCHANGES.md) (depósitos, retiros y endpoints de suministro).
+
 ### API HTTP
 
 | Método | Ruta | Descripción |
@@ -151,6 +153,8 @@ Para lanzar un nodo público con dominio y HTTPS, sigue [DESPLIEGUE.md](DESPLIEG
 | GET | `/block/:n` | Un bloque |
 | GET | `/tx/:id` | Transacción con confirmaciones y si ya es final |
 | GET | `/address/:dir` | Saldo e historial de una dirección |
+| GET | `/address/:dir/txs?desde=N` | Movimientos de una dirección desde el bloque N, en orden (para exchanges) |
+| GET | `/supply` | Suministro circulante, total y máximo (también `/supply/circulating`, `/supply/total` y `/supply/max` en texto plano) |
 | GET | `/headers?desde=N` | Encabezados de bloque (para wallets ligeras) |
 | GET | `/proof/:id` | Prueba Merkle de que una transacción está en un bloque |
 | GET | `/balance/:dir` | Saldo y siguiente nonce |
